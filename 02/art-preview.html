@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Snowball Sums Preview</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;color:#fff;text-align:center;background:#060d20}
+h1{font-size:20px;margin:4px 0 14px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+figure{margin:0}figcaption{margin-top:8px;color:#b9cbea;font-size:14px}
+.phone{width:340px;max-width:100%;border:6px solid #1c2740;border-radius:32px;overflow:hidden;background:linear-gradient(#0d1b3d,#3a5f96);padding-bottom:14px}
+.hud{display:flex;justify-content:space-between;padding:12px 18px;font-weight:700}
+.scene{position:relative;height:230px;border-bottom:14px solid #eef4ff}
+.house{position:absolute;width:210px;left:59px;bottom:-4px}
+.bird-a,.dog-a,.gift-a{position:absolute}
+.bird-a{width:78px;left:30px;top:20px}.dog-a{width:112px;left:2px;bottom:-12px}.gift-a{width:66px;right:14px;bottom:-8px}
+.bird-a svg,.dog-a svg{width:100%;height:auto;display:block;overflow:visible}
+.msg{margin:12px 14px 6px;min-height:40px;display:grid;place-items:center;border-radius:12px;background:#ffffff1f;font-weight:700;font-size:17px}
+.msg.win{background:#1f8a4c}
+.balls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;min-height:196px;align-content:center;padding:0 24px}
+.ball{width:92px;height:92px}.ball.sel{transform:translateY(-6px)}.ball.big{width:116px;height:116px}
+.ops{display:flex;justify-content:center;gap:16px;margin:8px 0 12px}
+.op{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;background:#c8202f;border:3px solid #fff}
+.op.on{background:#ffd447;color:#7d101b}
+.tools{display:flex;justify-content:center;gap:12px}.tools span{background:#fff2;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.tail{transform-origin:215px 235px;animation:wag .45s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.tongue{transform-origin:150px 168px;animation:pant .35s ease-in-out infinite alternate}@keyframes pant{to{transform:scaleY(1.12)}}
+.bird{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+.wing{transform-origin:160px 140px;animation:flap .25s ease-in-out infinite alternate}@keyframes flap{from{transform:rotate(22deg)}to{transform:rotate(-28deg)}}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="snow" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e6f0ff"/><stop offset="1" stop-color="#a9c1e8"/></radialGradient>
+<radialGradient id="gold" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff8cf"/><stop offset="1" stop-color="#ffc933"/></radialGradient>
+</defs></svg><h1>Snowball Sums: artwork preview</h1><div class="row">
+<figure><div class="phone">
+<div class="hud"><span>House 3 of 5</span><span>⭐ 240</span></div>
+<div class="scene"><svg viewBox="0 0 220 190" class="house">
+<rect x="150" y="30" width="24" height="52" fill="#8e3b32" stroke="#4a1c18" stroke-width="3"/>
+<rect x="146" y="26" width="32" height="10" rx="5" fill="#fff"/>
+<rect x="28" y="86" width="164" height="100" fill="#b5493c" stroke="#4a1c18" stroke-width="3"/>
+<path d="M12 92L110 20L208 92Z" fill="#2b3a5e" stroke="#101a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M8 90L110 14L212 90Q196 100 186 86Q172 90 166 76Q150 80 142 62Q128 66 110 42Q94 64 78 62Q70 80 54 76Q48 92 34 86Q22 100 8 90Z" fill="#fff" stroke="#b9cbea" stroke-width="2"/>
+<g fill="#ffd66b" stroke="#fff" stroke-width="4"><rect x="40" y="112" width="34" height="34"/><rect x="146" y="112" width="34" height="34"/></g>
+<path d="M57 112v34M40 129h34M163 112v34M146 129h34" stroke="#fff" stroke-width="3"/>
+<path d="M87 186V122Q110 100 133 122V186Z" fill="#1f6b45" stroke="#0d3320" stroke-width="3"/>
+<circle cx="110" cy="136" r="19" fill="#fff3c4" stroke="#c98a00" stroke-width="4"/>
+<text x="110" y="137" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#7d101b">37</text>
+<circle cx="125" cy="165" r="4" fill="#ffd447"/>
+<rect x="0" y="183" width="220" height="7" rx="3.5" fill="#eef4ff"/></svg><div class="bird-a"><svg viewBox="20 10 265 255" role="img" aria-label="Hoffmann's conure in a Santa hat">
+  <g class="bird" stroke="#1f4a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M110 180 L28 248 L52 246 L46 262 L72 245 L80 255 L140 200Z" fill="#8e2f34" stroke="#511a1d"/>
+    <path d="M118 188 L52 246M126 195 L72 245" fill="none" stroke="#b9525a"/>
+    <!-- body -->
+    <path d="M205 92 C245 120 238 185 195 210 C160 231 112 218 100 188 C112 160 135 138 160 120Z" fill="#4caf3f"/>
+    <!-- chest -->
+    <path d="M206 140 C232 150 224 188 198 204 C181 213 166 210 158 204 C186 192 198 168 206 140Z" fill="#7cc84a" stroke="none"/>
+    <!-- feet -->
+    <path d="M160 216v14l-8 7M160 230l9 7M185 211v14l-8 7M185 225l9 7" fill="none" stroke="#5c5560" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="202" cy="100" r="47" fill="#5cc24a"/>
+    <path d="M158 84 C164 48 232 40 246 84 C225 70 190 70 158 84Z" fill="#456b34" stroke="none"/>
+    <!-- red ear patch -->
+    <path d="M168 106 C174 91 198 94 203 107 C202 123 180 129 170 119Z" fill="#d9482b" stroke="none"/>
+    <path d="M176 109l9 2M181 118l9 -1M189 103l7 4" fill="none" stroke="#f08a3c" stroke-width="2.5"/>
+    <!-- eye -->
+    <circle cx="219" cy="95" r="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+    <circle cx="221" cy="95" r="8.5" fill="#1b120d" stroke="none"/>
+    <circle cx="224" cy="92" r="3" fill="#fff" stroke="none"/>
+    <!-- beak -->
+    <path d="M241 98 C266 94 277 118 258 140 C259 128 251 122 240 123 C246 115 246 106 241 98Z" fill="#eadcc2" stroke="#7a6650"/>
+    <path d="M240 123 C251 122 257 129 253 135 C245 139 238 133 240 123Z" fill="#cfbd9e" stroke="#7a6650"/>
+    <path d="M243 102 q16 3 18 17" fill="none" stroke="#fff8ea"/>
+    <!-- Santa hat -->
+    <path d="M170 65 C170 28 196 14 214 22 C190 14 148 20 132 66 C148 40 158 48 170 65Z" fill="#c8202f" stroke="#7d101b"/>
+    <path d="M170 66 C172 30 214 16 230 62Z" fill="#d92838" stroke="#7d101b"/>
+    <path d="M166 62 Q198 40 236 59 Q244 70 233 74 Q200 57 170 76 Q158 74 166 62Z" fill="#fff" stroke="#c5cfe0"/>
+    <circle cx="132" cy="68" r="13" fill="#fff" stroke="#c5cfe0"/>
+    <!-- wing -->
+    <g class="wing">
+      <!-- blue flight feathers -->
+      <path d="M180 142 C150 112 90 108 42 130 C58 136 56 144 50 150 C68 150 70 158 64 166 C84 163 88 170 86 178 C122 190 166 176 180 142Z" fill="#2f7fc4" stroke="#17456f"/>
+      <!-- sulphur-yellow wing patch -->
+      <path d="M180 142 C153 114 105 112 68 130 C80 137 77 143 72 149 C87 149 89 156 85 163 C101 161 105 167 103 173 C137 183 169 170 180 142Z" fill="#ffd91f" stroke="#a87f00"/>
+      <!-- green shoulder -->
+      <path d="M180 142 C163 120 132 117 110 128 C119 133 118 138 114 142 C126 142 128 147 126 152 C145 161 170 160 180 142Z" fill="#3f9c36"/>
+      <path d="M92 142l22 6M104 156l24 4M127 137q15 9 31 4" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg></div><div class="dog-a"><svg viewBox="45 30 250 262" role="img" aria-label="Golden retriever">
+  <defs>
+    <radialGradient id="fur" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#d9953a"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="100" ry="10" fill="#0004"/>
+  <g stroke="#8a5520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path class="tail" d="M205 245 C250 250 285 215 270 170 C267 188 258 190 262 178 C246 196 248 208 236 205 C238 218 222 222 205 222Z" fill="#e3a54a"/>
+    <!-- haunches and body -->
+    <ellipse cx="97" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <ellipse cx="203" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <path d="M110 150 C80 185 82 245 100 268 L200 268 C218 245 220 185 190 150Z" fill="url(#fur)"/>
+    <!-- fluffy chest -->
+    <path d="M118 170 Q150 190 182 170 Q184 195 172 200 L178 212 L164 212 L162 228 L150 216 L138 228 L136 212 L122 212 L128 200 Q116 195 118 170Z" fill="#fbe0a6" stroke="none"/>
+    <!-- front legs and paws -->
+    <path d="M118 212 L116 264 M147 225 L147 264 M153 225 L153 264 M182 212 L184 264" fill="none"/>
+    <ellipse cx="128" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <ellipse cx="172" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <path d="M121 269v7M133 269v7M167 269v7M179 269v7" fill="none"/>
+    <!-- collar -->
+    <path d="M104 160 Q150 196 196 160 L192 175 Q150 208 108 175Z" fill="#c8202f"/>
+    <circle cx="150" cy="196" r="10" fill="#ffd447"/>
+    <path d="M144 198h12" fill="none"/>
+    <!-- head -->
+    <path d="M150 42 C99 42 87 82 90 116 C92 152 117 178 150 178 C183 178 208 152 210 116 C213 82 201 42 150 42Z" fill="url(#fur)"/>
+    <path class="ear-l" d="M108 62 C74 62 58 105 62 142 C64 164 85 165 94 148 C104 128 101 100 120 74Z" fill="#c97f2c"/>
+    <path class="ear-r" d="M192 62 C226 62 242 105 238 142 C236 164 215 165 206 148 C196 128 199 100 180 74Z" fill="#c97f2c"/>
+  </g>
+  <!-- muzzle -->
+  <path class="tongue" d="M136 156 Q137 190 150 190 Q163 190 164 156Z" fill="#f27d8b" stroke="#a83e52" stroke-width="3"/>
+  <ellipse cx="150" cy="136" rx="39" ry="28" fill="#fbe0a6"/>
+  <path d="M125 151 Q150 172 175 151 Q163 160 150 148 Q137 160 125 151Z" fill="#5a2c20"/>
+  <path d="M132 114 Q150 106 168 114 Q168 128 150 134 Q132 128 132 114Z" fill="#2d1c16"/>
+  <ellipse cx="143" cy="115" rx="6" ry="3" fill="#fff7"/>
+  <path d="M150 133v15M123 150 Q137 163 150 148 Q163 163 177 150" fill="none" stroke="#6b3d1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <g fill="#2d1c16"><ellipse cx="122" cy="100" rx="9" ry="11"/><ellipse cx="178" cy="100" rx="9" ry="11"/></g>
+  <g fill="#fff"><circle cx="125" cy="96" r="3.5"/><circle cx="181" cy="96" r="3.5"/></g>
+  <path d="M111 83 Q121 75 132 81M168 81 Q179 75 189 83" fill="none" stroke="#a8661f" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div><div class="gift-a"><svg viewBox="0 0 100 100" class="gift">
+<g stroke="#7d101b" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="40" width="66" height="52" rx="4" fill="#d92838"/><rect x="9" y="30" width="76" height="16" rx="4" fill="#e8404f"/></g>
+<rect x="40" y="30" width="14" height="62" fill="#ffd447"/>
+<path d="M47 30C30 4 10 20 47 30C84 20 64 4 47 30Z" fill="#ffd447" stroke="#a87f00" stroke-width="3"/>
+<path d="M60 52L72 62" stroke="#fff" stroke-width="2"/>
+<g transform="rotate(8 76 74)"><path d="M58 74L68 62H96V86H68Z" fill="#fff3c4" stroke="#a87f00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="66" cy="74" r="2.5" fill="#a87f00"/>
+<text x="82" y="75" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#7d101b">37</text></g></svg></div></div>
+<div class="msg">Make 37 to deliver the present!</div>
+<div class="balls"><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">2</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">5</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">7</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">3</text></svg></div>
+<div class="ops"><span class="op">+</span><span class="op">−</span><span class="op">×</span></div>
+<div class="tools"><span>↶ Undo</span><span>⟲ Start over</span></div>
+</div><figcaption>1. A new house</figcaption></figure>
+<figure><div class="phone">
+<div class="hud"><span>House 3 of 5</span><span>⭐ 240</span></div>
+<div class="scene"><svg viewBox="0 0 220 190" class="house">
+<rect x="150" y="30" width="24" height="52" fill="#8e3b32" stroke="#4a1c18" stroke-width="3"/>
+<rect x="146" y="26" width="32" height="10" rx="5" fill="#fff"/>
+<rect x="28" y="86" width="164" height="100" fill="#b5493c" stroke="#4a1c18" stroke-width="3"/>
+<path d="M12 92L110 20L208 92Z" fill="#2b3a5e" stroke="#101a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M8 90L110 14L212 90Q196 100 186 86Q172 90 166 76Q150 80 142 62Q128 66 110 42Q94 64 78 62Q70 80 54 76Q48 92 34 86Q22 100 8 90Z" fill="#fff" stroke="#b9cbea" stroke-width="2"/>
+<g fill="#ffd66b" stroke="#fff" stroke-width="4"><rect x="40" y="112" width="34" height="34"/><rect x="146" y="112" width="34" height="34"/></g>
+<path d="M57 112v34M40 129h34M163 112v34M146 129h34" stroke="#fff" stroke-width="3"/>
+<path d="M87 186V122Q110 100 133 122V186Z" fill="#1f6b45" stroke="#0d3320" stroke-width="3"/>
+<circle cx="110" cy="136" r="19" fill="#fff3c4" stroke="#c98a00" stroke-width="4"/>
+<text x="110" y="137" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#7d101b">37</text>
+<circle cx="125" cy="165" r="4" fill="#ffd447"/>
+<rect x="0" y="183" width="220" height="7" rx="3.5" fill="#eef4ff"/></svg><div class="bird-a"><svg viewBox="20 10 265 255" role="img" aria-label="Hoffmann's conure in a Santa hat">
+  <g class="bird" stroke="#1f4a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M110 180 L28 248 L52 246 L46 262 L72 245 L80 255 L140 200Z" fill="#8e2f34" stroke="#511a1d"/>
+    <path d="M118 188 L52 246M126 195 L72 245" fill="none" stroke="#b9525a"/>
+    <!-- body -->
+    <path d="M205 92 C245 120 238 185 195 210 C160 231 112 218 100 188 C112 160 135 138 160 120Z" fill="#4caf3f"/>
+    <!-- chest -->
+    <path d="M206 140 C232 150 224 188 198 204 C181 213 166 210 158 204 C186 192 198 168 206 140Z" fill="#7cc84a" stroke="none"/>
+    <!-- feet -->
+    <path d="M160 216v14l-8 7M160 230l9 7M185 211v14l-8 7M185 225l9 7" fill="none" stroke="#5c5560" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="202" cy="100" r="47" fill="#5cc24a"/>
+    <path d="M158 84 C164 48 232 40 246 84 C225 70 190 70 158 84Z" fill="#456b34" stroke="none"/>
+    <!-- red ear patch -->
+    <path d="M168 106 C174 91 198 94 203 107 C202 123 180 129 170 119Z" fill="#d9482b" stroke="none"/>
+    <path d="M176 109l9 2M181 118l9 -1M189 103l7 4" fill="none" stroke="#f08a3c" stroke-width="2.5"/>
+    <!-- eye -->
+    <circle cx="219" cy="95" r="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+    <circle cx="221" cy="95" r="8.5" fill="#1b120d" stroke="none"/>
+    <circle cx="224" cy="92" r="3" fill="#fff" stroke="none"/>
+    <!-- beak -->
+    <path d="M241 98 C266 94 277 118 258 140 C259 128 251 122 240 123 C246 115 246 106 241 98Z" fill="#eadcc2" stroke="#7a6650"/>
+    <path d="M240 123 C251 122 257 129 253 135 C245 139 238 133 240 123Z" fill="#cfbd9e" stroke="#7a6650"/>
+    <path d="M243 102 q16 3 18 17" fill="none" stroke="#fff8ea"/>
+    <!-- Santa hat -->
+    <path d="M170 65 C170 28 196 14 214 22 C190 14 148 20 132 66 C148 40 158 48 170 65Z" fill="#c8202f" stroke="#7d101b"/>
+    <path d="M170 66 C172 30 214 16 230 62Z" fill="#d92838" stroke="#7d101b"/>
+    <path d="M166 62 Q198 40 236 59 Q244 70 233 74 Q200 57 170 76 Q158 74 166 62Z" fill="#fff" stroke="#c5cfe0"/>
+    <circle cx="132" cy="68" r="13" fill="#fff" stroke="#c5cfe0"/>
+    <!-- wing -->
+    <g class="wing">
+      <!-- blue flight feathers -->
+      <path d="M180 142 C150 112 90 108 42 130 C58 136 56 144 50 150 C68 150 70 158 64 166 C84 163 88 170 86 178 C122 190 166 176 180 142Z" fill="#2f7fc4" stroke="#17456f"/>
+      <!-- sulphur-yellow wing patch -->
+      <path d="M180 142 C153 114 105 112 68 130 C80 137 77 143 72 149 C87 149 89 156 85 163 C101 161 105 167 103 173 C137 183 169 170 180 142Z" fill="#ffd91f" stroke="#a87f00"/>
+      <!-- green shoulder -->
+      <path d="M180 142 C163 120 132 117 110 128 C119 133 118 138 114 142 C126 142 128 147 126 152 C145 161 170 160 180 142Z" fill="#3f9c36"/>
+      <path d="M92 142l22 6M104 156l24 4M127 137q15 9 31 4" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg></div><div class="dog-a"><svg viewBox="45 30 250 262" role="img" aria-label="Golden retriever">
+  <defs>
+    <radialGradient id="fur" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#d9953a"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="100" ry="10" fill="#0004"/>
+  <g stroke="#8a5520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path class="tail" d="M205 245 C250 250 285 215 270 170 C267 188 258 190 262 178 C246 196 248 208 236 205 C238 218 222 222 205 222Z" fill="#e3a54a"/>
+    <!-- haunches and body -->
+    <ellipse cx="97" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <ellipse cx="203" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <path d="M110 150 C80 185 82 245 100 268 L200 268 C218 245 220 185 190 150Z" fill="url(#fur)"/>
+    <!-- fluffy chest -->
+    <path d="M118 170 Q150 190 182 170 Q184 195 172 200 L178 212 L164 212 L162 228 L150 216 L138 228 L136 212 L122 212 L128 200 Q116 195 118 170Z" fill="#fbe0a6" stroke="none"/>
+    <!-- front legs and paws -->
+    <path d="M118 212 L116 264 M147 225 L147 264 M153 225 L153 264 M182 212 L184 264" fill="none"/>
+    <ellipse cx="128" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <ellipse cx="172" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <path d="M121 269v7M133 269v7M167 269v7M179 269v7" fill="none"/>
+    <!-- collar -->
+    <path d="M104 160 Q150 196 196 160 L192 175 Q150 208 108 175Z" fill="#c8202f"/>
+    <circle cx="150" cy="196" r="10" fill="#ffd447"/>
+    <path d="M144 198h12" fill="none"/>
+    <!-- head -->
+    <path d="M150 42 C99 42 87 82 90 116 C92 152 117 178 150 178 C183 178 208 152 210 116 C213 82 201 42 150 42Z" fill="url(#fur)"/>
+    <path class="ear-l" d="M108 62 C74 62 58 105 62 142 C64 164 85 165 94 148 C104 128 101 100 120 74Z" fill="#c97f2c"/>
+    <path class="ear-r" d="M192 62 C226 62 242 105 238 142 C236 164 215 165 206 148 C196 128 199 100 180 74Z" fill="#c97f2c"/>
+  </g>
+  <!-- muzzle -->
+  <path class="tongue" d="M136 156 Q137 190 150 190 Q163 190 164 156Z" fill="#f27d8b" stroke="#a83e52" stroke-width="3"/>
+  <ellipse cx="150" cy="136" rx="39" ry="28" fill="#fbe0a6"/>
+  <path d="M125 151 Q150 172 175 151 Q163 160 150 148 Q137 160 125 151Z" fill="#5a2c20"/>
+  <path d="M132 114 Q150 106 168 114 Q168 128 150 134 Q132 128 132 114Z" fill="#2d1c16"/>
+  <ellipse cx="143" cy="115" rx="6" ry="3" fill="#fff7"/>
+  <path d="M150 133v15M123 150 Q137 163 150 148 Q163 163 177 150" fill="none" stroke="#6b3d1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <g fill="#2d1c16"><ellipse cx="122" cy="100" rx="9" ry="11"/><ellipse cx="178" cy="100" rx="9" ry="11"/></g>
+  <g fill="#fff"><circle cx="125" cy="96" r="3.5"/><circle cx="181" cy="96" r="3.5"/></g>
+  <path d="M111 83 Q121 75 132 81M168 81 Q179 75 189 83" fill="none" stroke="#a8661f" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div><div class="gift-a"><svg viewBox="0 0 100 100" class="gift">
+<g stroke="#7d101b" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="40" width="66" height="52" rx="4" fill="#d92838"/><rect x="9" y="30" width="76" height="16" rx="4" fill="#e8404f"/></g>
+<rect x="40" y="30" width="14" height="62" fill="#ffd447"/>
+<path d="M47 30C30 4 10 20 47 30C84 20 64 4 47 30Z" fill="#ffd447" stroke="#a87f00" stroke-width="3"/>
+<path d="M60 52L72 62" stroke="#fff" stroke-width="2"/>
+<g transform="rotate(8 76 74)"><path d="M58 74L68 62H96V86H68Z" fill="#fff3c4" stroke="#a87f00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="66" cy="74" r="2.5" fill="#a87f00"/>
+<text x="82" y="75" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#7d101b">37</text></g></svg></div></div>
+<div class="msg">5 × …</div>
+<div class="balls"><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">2</text></svg><svg class="ball sel" viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#gold)" stroke="#c98a00" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">5</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">7</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">3</text></svg></div>
+<div class="ops"><span class="op">+</span><span class="op">−</span><span class="op on">×</span></div>
+<div class="tools"><span>↶ Undo</span><span>⟲ Start over</span></div>
+</div><figcaption>2. Picking a sum</figcaption></figure>
+<figure><div class="phone">
+<div class="hud"><span>House 3 of 5</span><span>⭐ 240</span></div>
+<div class="scene"><svg viewBox="0 0 220 190" class="house">
+<rect x="150" y="30" width="24" height="52" fill="#8e3b32" stroke="#4a1c18" stroke-width="3"/>
+<rect x="146" y="26" width="32" height="10" rx="5" fill="#fff"/>
+<rect x="28" y="86" width="164" height="100" fill="#b5493c" stroke="#4a1c18" stroke-width="3"/>
+<path d="M12 92L110 20L208 92Z" fill="#2b3a5e" stroke="#101a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M8 90L110 14L212 90Q196 100 186 86Q172 90 166 76Q150 80 142 62Q128 66 110 42Q94 64 78 62Q70 80 54 76Q48 92 34 86Q22 100 8 90Z" fill="#fff" stroke="#b9cbea" stroke-width="2"/>
+<g fill="#ffd66b" stroke="#fff" stroke-width="4"><rect x="40" y="112" width="34" height="34"/><rect x="146" y="112" width="34" height="34"/></g>
+<path d="M57 112v34M40 129h34M163 112v34M146 129h34" stroke="#fff" stroke-width="3"/>
+<path d="M87 186V122Q110 100 133 122V186Z" fill="#1f6b45" stroke="#0d3320" stroke-width="3"/>
+<circle cx="110" cy="136" r="19" fill="#fff3c4" stroke="#c98a00" stroke-width="4"/>
+<text x="110" y="137" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#7d101b">37</text>
+<circle cx="125" cy="165" r="4" fill="#ffd447"/>
+<rect x="0" y="183" width="220" height="7" rx="3.5" fill="#eef4ff"/></svg><div class="bird-a"><svg viewBox="20 10 265 255" role="img" aria-label="Hoffmann's conure in a Santa hat">
+  <g class="bird" stroke="#1f4a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M110 180 L28 248 L52 246 L46 262 L72 245 L80 255 L140 200Z" fill="#8e2f34" stroke="#511a1d"/>
+    <path d="M118 188 L52 246M126 195 L72 245" fill="none" stroke="#b9525a"/>
+    <!-- body -->
+    <path d="M205 92 C245 120 238 185 195 210 C160 231 112 218 100 188 C112 160 135 138 160 120Z" fill="#4caf3f"/>
+    <!-- chest -->
+    <path d="M206 140 C232 150 224 188 198 204 C181 213 166 210 158 204 C186 192 198 168 206 140Z" fill="#7cc84a" stroke="none"/>
+    <!-- feet -->
+    <path d="M160 216v14l-8 7M160 230l9 7M185 211v14l-8 7M185 225l9 7" fill="none" stroke="#5c5560" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="202" cy="100" r="47" fill="#5cc24a"/>
+    <path d="M158 84 C164 48 232 40 246 84 C225 70 190 70 158 84Z" fill="#456b34" stroke="none"/>
+    <!-- red ear patch -->
+    <path d="M168 106 C174 91 198 94 203 107 C202 123 180 129 170 119Z" fill="#d9482b" stroke="none"/>
+    <path d="M176 109l9 2M181 118l9 -1M189 103l7 4" fill="none" stroke="#f08a3c" stroke-width="2.5"/>
+    <!-- eye -->
+    <circle cx="219" cy="95" r="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+    <circle cx="221" cy="95" r="8.5" fill="#1b120d" stroke="none"/>
+    <circle cx="224" cy="92" r="3" fill="#fff" stroke="none"/>
+    <!-- beak -->
+    <path d="M241 98 C266 94 277 118 258 140 C259 128 251 122 240 123 C246 115 246 106 241 98Z" fill="#eadcc2" stroke="#7a6650"/>
+    <path d="M240 123 C251 122 257 129 253 135 C245 139 238 133 240 123Z" fill="#cfbd9e" stroke="#7a6650"/>
+    <path d="M243 102 q16 3 18 17" fill="none" stroke="#fff8ea"/>
+    <!-- Santa hat -->
+    <path d="M170 65 C170 28 196 14 214 22 C190 14 148 20 132 66 C148 40 158 48 170 65Z" fill="#c8202f" stroke="#7d101b"/>
+    <path d="M170 66 C172 30 214 16 230 62Z" fill="#d92838" stroke="#7d101b"/>
+    <path d="M166 62 Q198 40 236 59 Q244 70 233 74 Q200 57 170 76 Q158 74 166 62Z" fill="#fff" stroke="#c5cfe0"/>
+    <circle cx="132" cy="68" r="13" fill="#fff" stroke="#c5cfe0"/>
+    <!-- wing -->
+    <g class="wing">
+      <!-- blue flight feathers -->
+      <path d="M180 142 C150 112 90 108 42 130 C58 136 56 144 50 150 C68 150 70 158 64 166 C84 163 88 170 86 178 C122 190 166 176 180 142Z" fill="#2f7fc4" stroke="#17456f"/>
+      <!-- sulphur-yellow wing patch -->
+      <path d="M180 142 C153 114 105 112 68 130 C80 137 77 143 72 149 C87 149 89 156 85 163 C101 161 105 167 103 173 C137 183 169 170 180 142Z" fill="#ffd91f" stroke="#a87f00"/>
+      <!-- green shoulder -->
+      <path d="M180 142 C163 120 132 117 110 128 C119 133 118 138 114 142 C126 142 128 147 126 152 C145 161 170 160 180 142Z" fill="#3f9c36"/>
+      <path d="M92 142l22 6M104 156l24 4M127 137q15 9 31 4" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg></div><div class="dog-a"><svg viewBox="45 30 250 262" role="img" aria-label="Golden retriever">
+  <defs>
+    <radialGradient id="fur" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#d9953a"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="100" ry="10" fill="#0004"/>
+  <g stroke="#8a5520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path class="tail" d="M205 245 C250 250 285 215 270 170 C267 188 258 190 262 178 C246 196 248 208 236 205 C238 218 222 222 205 222Z" fill="#e3a54a"/>
+    <!-- haunches and body -->
+    <ellipse cx="97" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <ellipse cx="203" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <path d="M110 150 C80 185 82 245 100 268 L200 268 C218 245 220 185 190 150Z" fill="url(#fur)"/>
+    <!-- fluffy chest -->
+    <path d="M118 170 Q150 190 182 170 Q184 195 172 200 L178 212 L164 212 L162 228 L150 216 L138 228 L136 212 L122 212 L128 200 Q116 195 118 170Z" fill="#fbe0a6" stroke="none"/>
+    <!-- front legs and paws -->
+    <path d="M118 212 L116 264 M147 225 L147 264 M153 225 L153 264 M182 212 L184 264" fill="none"/>
+    <ellipse cx="128" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <ellipse cx="172" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <path d="M121 269v7M133 269v7M167 269v7M179 269v7" fill="none"/>
+    <!-- collar -->
+    <path d="M104 160 Q150 196 196 160 L192 175 Q150 208 108 175Z" fill="#c8202f"/>
+    <circle cx="150" cy="196" r="10" fill="#ffd447"/>
+    <path d="M144 198h12" fill="none"/>
+    <!-- head -->
+    <path d="M150 42 C99 42 87 82 90 116 C92 152 117 178 150 178 C183 178 208 152 210 116 C213 82 201 42 150 42Z" fill="url(#fur)"/>
+    <path class="ear-l" d="M108 62 C74 62 58 105 62 142 C64 164 85 165 94 148 C104 128 101 100 120 74Z" fill="#c97f2c"/>
+    <path class="ear-r" d="M192 62 C226 62 242 105 238 142 C236 164 215 165 206 148 C196 128 199 100 180 74Z" fill="#c97f2c"/>
+  </g>
+  <!-- muzzle -->
+  <path class="tongue" d="M136 156 Q137 190 150 190 Q163 190 164 156Z" fill="#f27d8b" stroke="#a83e52" stroke-width="3"/>
+  <ellipse cx="150" cy="136" rx="39" ry="28" fill="#fbe0a6"/>
+  <path d="M125 151 Q150 172 175 151 Q163 160 150 148 Q137 160 125 151Z" fill="#5a2c20"/>
+  <path d="M132 114 Q150 106 168 114 Q168 128 150 134 Q132 128 132 114Z" fill="#2d1c16"/>
+  <ellipse cx="143" cy="115" rx="6" ry="3" fill="#fff7"/>
+  <path d="M150 133v15M123 150 Q137 163 150 148 Q163 163 177 150" fill="none" stroke="#6b3d1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <g fill="#2d1c16"><ellipse cx="122" cy="100" rx="9" ry="11"/><ellipse cx="178" cy="100" rx="9" ry="11"/></g>
+  <g fill="#fff"><circle cx="125" cy="96" r="3.5"/><circle cx="181" cy="96" r="3.5"/></g>
+  <path d="M111 83 Q121 75 132 81M168 81 Q179 75 189 83" fill="none" stroke="#a8661f" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div><div class="gift-a"><svg viewBox="0 0 100 100" class="gift">
+<g stroke="#7d101b" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="40" width="66" height="52" rx="4" fill="#d92838"/><rect x="9" y="30" width="76" height="16" rx="4" fill="#e8404f"/></g>
+<rect x="40" y="30" width="14" height="62" fill="#ffd447"/>
+<path d="M47 30C30 4 10 20 47 30C84 20 64 4 47 30Z" fill="#ffd447" stroke="#a87f00" stroke-width="3"/>
+<path d="M60 52L72 62" stroke="#fff" stroke-width="2"/>
+<g transform="rotate(8 76 74)"><path d="M58 74L68 62H96V86H68Z" fill="#fff3c4" stroke="#a87f00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="66" cy="74" r="2.5" fill="#a87f00"/>
+<text x="82" y="75" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#7d101b">37</text></g></svg></div></div>
+<div class="msg win">5 × 7 + 2 = 37. Delivered! 🎉</div>
+<div class="balls"><svg class="ball sel big" viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#gold)" stroke="#c98a00" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">37</text></svg><svg class="ball " viewBox="0 0 100 100">
+<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0003"/>
+<path d="M50 6C63 5 70 11 77 17C88 23 95 36 93 49C95 63 87 76 77 82C70 91 59 93 49 92C36 94 27 88 20 81C10 73 5 62 7 49C5 36 13 23 23 17C30 9 39 5 50 6Z" fill="url(#snow)" stroke="#7f9bc9" stroke-width="3"/>
+<path d="M22 66q8 12 22 15M72 22q9 6 11 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="800" fill="#14315e">3</text></svg></div>
+<div class="ops"><span class="op">+</span><span class="op">−</span><span class="op">×</span></div>
+<div class="tools"><span>↶ Undo</span><span>⟲ Start over</span></div>
+</div><figcaption>3. Delivered</figcaption></figure>
+</div></body></html>

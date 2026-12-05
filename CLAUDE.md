@@ -1,0 +1,68 @@
+# Christmas 2026: a mini game every day
+
+Shared notes for the daily folders (`01/`, `02/`, ...). Each folder also has
+its own Sandbox `CLAUDE.md`.
+
+## The plan
+
+- A new Christmas themed mini game each day of December 2026, starting on the 1st.
+- Every game must be mobile friendly.
+- Each game can feature a Hoffmann's conure, a golden retriever, or both.
+- Each day is a **separate app** with its own folder and link (Jon's choice,
+  over one shared advent calendar app).
+- Start a new day from a fresh copy of `starter.zip`. Never copy an earlier
+  day's folder: its `sandbox.json` is bound to that day's live app.
+- Propose an idea first. Show new artwork as a preview for approval before
+  building a game around it.
+
+## Mascots
+
+Approved on 1 December. Reuse them rather than redrawing.
+
+- Artwork (SVG, drawn in code): `02/src/art.js`. It has the corrected dog
+  tongue; `01` still has the old one. The tongue animation's
+  `transform-origin` in `02/src/styles.css` goes with it.
+- Animation styles: the "mascot animation" section of `01/src/styles.css`.
+  `01/src/main.js` shows how they're triggered.
+- Preview page with the original animations: `01/art-preview.html`
+- The conure is a **Hoffmann's**: broad yellow wing patch, blue flight
+  feathers, red ear patch, pale horn-coloured beak, plain green chest.
+
+## Games so far
+
+Check this before proposing a game. Don't repeat a main mechanic, even with a
+different theme, unless Jon asks. After building a day's game, add its row,
+and fill in the live link once it's deployed.
+
+| Day | Game | Main mechanic | What happens | Live link |
+|---|---|---|---|---|
+| 1 | Special Delivery | Drag to catch and dodge falling items | The dog catches the conure's drops and dodges coal | https://74041ee4.sandbox.jonhearn.com/ |
+| 2 | Snowball Sums | Number target puzzle | Combine numbered snowballs with + −, then × and ÷, to make each house number; the dog delivers the present and the conure gives hints | https://4459ac36.sandbox.jonhearn.com/ |
+| 3 | Jingle Bell Echo | Repeat the pattern (sound and colour memory) | The conure plays the opening line of a real carol (Jingle Bells, Silent Night, Deck the Halls) on six bells; the player rings it back as it grows | https://1a5381cb.sandbox.jonhearn.com/ |
+| 4 | Wrap It Up | Drag-and-fit shape puzzle | Cover every square of each present with pieces of wrapping paper (tap to turn, drag to place); 8 presents from 3×3 to 5×6; the conure gives hints | https://02a5306d.sandbox.jonhearn.com/ |
+| 5 | Christmas Word Search | Drag-to-select word search | Five themed puzzles (Tree, Kitchen, Winter, North Pole, Pets) from 7×7 to 9×10; every puzzle mixes across, down and diagonal words (more diagonals later, backwards from puzzle 4); the conure flashes a hint letter | https://241c05a9.sandbox.jonhearn.com/ |
+
+Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
+replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
+
+### Ideas not used yet
+
+| Idea | Main mechanic | Summary |
+|---|---|---|
+| Tree Topper Stack | Timed-tap stacking | Drop presents into a tall tower while the dog watches nervously |
+| Bauble Thief | Visual memory | Memorise the tree, then spot which bauble the conure took |
+| Paw-some Words | Letter wheel | Swipe a wreath of letters to make words the dog fetches. Needs a good dictionary. Word games may need care: Jon didn't enjoy the Wordle-style one |
+
+## Sandbox
+
+- Updating an existing app worked on 1 December (`01`, version 1 to 2, same
+  link) using `begin_update_deployment` and `finalize_update_deployment`. The
+  starter's `CLAUDE.md` and skill still say updates aren't supported. Confirm
+  with Jon before updating a live app.
+
+## Testing tip
+
+Headless Chrome on Windows can take screenshots from WSL. On day 1 it barely
+ran animation frames, so the test drove `requestAnimationFrame` with a timer.
+The canvas also came out blank in some shots until it was copied into an
+image (`toDataURL`) before capture.

@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: #060d20; font-family: system-ui, sans-serif; color: #fff; }
+
+#app {
+  position: relative; height: 100%; max-width: 520px; margin: 0 auto; overflow: hidden;
+  background: linear-gradient(#0d1b3d, #3a5f96);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.actor { position: absolute; top: 0; left: 0; pointer-events: none; }
+.actor svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+#hud {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; font-size: 18px; font-weight: 700; z-index: 3;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
+}
+#mute { font-size: 20px; background: #fff2; border: 0; border-radius: 12px; width: 44px; height: 44px; }
+#banner {
+  position: absolute; width: 100%; top: calc(62px + env(safe-area-inset-top));
+  text-align: center; font-weight: 700; color: #ffe14d;
+}
+
+.overlay {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; padding: 64px 16px 16px;
+  text-align: center; background: #060d20cc;
+}
+.overlay[hidden] { display: none; }
+h1 { margin: 0 0 8px; font-size: 32px; }
+p { margin: 4px 0; line-height: 1.45; }
+.final { font-size: 24px; }
+.final b { font-size: 48px; }
+#again {
+  margin-top: 12px; padding: 14px 32px; font: inherit; font-size: 20px; font-weight: 700;
+  color: #fff; background: #c8202f; border: 3px solid #fff; border-radius: 999px;
+}
+#again:disabled { opacity: 0.5; }
+
+#door {
+  position: relative; width: min(180px, 45vw); height: min(220px, 30vh); flex: none;
+  padding: 0; border: 6px solid #ffd447; border-radius: 12px; background: #3a2410;
+  perspective: 700px;
+}
+#door span { position: absolute; inset: 0; display: grid; place-items: center; }
+.inside { font-size: 64px; background: radial-gradient(#ffe9a0, #b8741f); }
+.leaf {
+  font: 800 96px Georgia, serif; color: #ffd447; background: #b01c2b;
+  border: 4px dashed #ffffff80; border-radius: 6px;
+  transform-origin: left center; transition: transform 0.8s ease-in;
+  backface-visibility: hidden;
+}
+#door.open .leaf { transform: rotateY(-115deg); }
+
+/* ---------- mascot animation ---------- */
+.tail { transform-origin: 215px 235px; animation: wag 0.45s ease-in-out infinite alternate; }
+@keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
+.ear-l { transform-origin: 105px 85px; }
+.ear-r { transform-origin: 195px 85px; }
+.flop .ear-l { animation: flop-l 0.35s ease-out; }
+.flop .ear-r { animation: flop-r 0.35s ease-out; }
+@keyframes flop-l { 40% { transform: rotate(20deg); } }
+@keyframes flop-r { 40% { transform: rotate(-20deg); } }
+.tongue { transform-origin: 150px 168px; animation: pant 0.35s ease-in-out infinite alternate; }
+@keyframes pant { to { transform: scaleY(1.12); } }
+/* .shake animates the inner svg, so it doesn't override the position transform */
+.shake svg { animation: shake 0.5s; }
+@keyframes shake {
+  20%, 60% { transform: rotate(-10deg); }
+  40%, 80% { transform: rotate(10deg); }
+}
+.bird { animation: bob 0.5s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+.wing { transform-origin: 160px 140px; animation: flap 0.25s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: rotate(22deg); } to { transform: rotate(-28deg); } }
+.feint svg { animation: feint 0.35s; }
+@keyframes feint { 50% { transform: translateY(12px) rotate(14deg); } }

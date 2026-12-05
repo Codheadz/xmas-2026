@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "projectId": "4459ac36",
+  "url": "https://4459ac36.sandbox.jonhearn.com/"
+}

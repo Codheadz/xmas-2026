@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Christmas Word Search</title>
+    <meta name="theme-color" content="#4a0f1e" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled — the
+      real Sandbox SDK is centrally hosted/versioned
+      (infra/lib/platform-stack.ts's /_sandbox/v1/* behaviour), so every
+      POC picks up SDK fixes automatically without a rebuild. During
+      `npm run dev`, vite.config.js's mockSandboxSdkPlugin serves
+      dev/mock-sdk.js at this same path instead, since there is no real
+      POC origin to fetch it from until this project is deployed.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

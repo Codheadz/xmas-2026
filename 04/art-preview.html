@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wrap It Up Preview</title><style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;color:#fff;text-align:center;background:#1a1030}
+h1{font-size:20px;margin:4px 0 14px}.row3{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+figure{margin:0}figcaption{margin-top:8px;color:#cbbbea;font-size:14px;max-width:340px}
+.phone{width:340px;max-width:100%;height:640px;border:6px solid #2a1d46;border-radius:32px;overflow:hidden;background:linear-gradient(#2b1a57,#6b3b86);display:flex;flex-direction:column;position:relative}
+.hud{display:flex;justify-content:space-between;padding:12px 18px;font-weight:700}
+.stage{position:relative;margin:6px auto 0;width:290px}
+.board{width:290px;display:block}
+.dog{position:absolute;left:-30px;bottom:-26px;width:110px}.dog svg,.birdbox svg{width:100%;height:auto;display:block;overflow:visible}
+.birdbox{position:absolute;right:-30px;bottom:-30px;width:84px;transform:scaleX(-1)}
+.msg{margin:36px 14px 0;padding:6px 10px;min-height:40px;display:grid;place-items:center;border-radius:12px;background:#ffffff1f;font-weight:700}
+.msg.win{background:#1f8a4c}
+.tray{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:auto;padding:18px 12px 22px;background:#0003;min-height:110px}
+.tray .piece{filter:drop-shadow(0 3px 3px #0006)}.tray .sel{outline:3px dashed #ffd447;outline-offset:6px;border-radius:8px}
+.lbl{font-size:12px;opacity:.7;margin-top:2px}
+.drag{position:absolute;right:30px;top:260px;transform:rotate(8deg);filter:drop-shadow(0 8px 6px #0007)}
+.tail{transform-origin:215px 235px;animation:wag .45s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.tongue{transform-origin:150px 154px;animation:pant .35s ease-in-out infinite alternate}@keyframes pant{to{transform:scaleY(1.12)}}
+.wing{transform-origin:160px 140px}
+.swatches{display:flex;gap:10px;justify-content:center;margin:14px 0 6px;flex-wrap:wrap}</style></head><body><svg width="0" height="0" style="position:absolute"><defs><pattern id="p-stripe" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#d8353f"/><path d="M-4 10L10 -4M-4 20L20 -4M0 28L28 0M10 32L32 10M20 32L32 20" stroke="#fff" stroke-width="4" opacity=".85"/></pattern><pattern id="p-dots" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#2f8f4e"/><circle cx="7" cy="7" r="3.2" fill="#ffe9a8"/><circle cx="21" cy="21" r="3.2" fill="#ffe9a8"/></pattern><pattern id="p-stars" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#2c4f9e"/><path d="M14 5l2.4 5 5.4.6-4 3.7 1.1 5.4L14 17.1 9.1 19.7l1.1-5.4-4-3.7 5.4-.6z" fill="#ffd447"/></pattern><pattern id="p-plaid" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#a8262f"/><rect x="0" y="9" width="28" height="7" fill="#000" opacity=".28"/><rect x="9" y="0" width="7" height="28" fill="#000" opacity=".28"/><rect x="0" y="12" width="28" height="2" fill="#ffe9a8" opacity=".8"/><rect x="12" y="0" width="2" height="28" fill="#ffe9a8" opacity=".8"/></pattern><pattern id="p-holly" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#f4eddc"/><circle cx="14" cy="14" r="3.4" fill="#d8353f"/><path d="M7 20q4-8 7-1M21 20q-4-8-7-1" fill="#2f8f4e" stroke="#2f8f4e" stroke-width="3" stroke-linecap="round"/></pattern></defs></svg><h1>Wrap It Up: artwork preview</h1>
+<div class="swatches"><div><svg class="piece" width="56" height="28" viewBox="0 0 56 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg><div class="lbl">stripe</div></div><div><svg class="piece" width="56" height="28" viewBox="0 0 56 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg><div class="lbl">dots</div></div><div><svg class="piece" width="56" height="28" viewBox="0 0 56 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg><div class="lbl">stars</div></div><div><svg class="piece" width="56" height="28" viewBox="0 0 56 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg><div class="lbl">plaid</div></div><div><svg class="piece" width="56" height="28" viewBox="0 0 56 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-holly)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-holly)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg><div class="lbl">holly</div></div></div><div class="lbl" style="margin-bottom:14px">Five wrapping papers (pieces are made of squares that join up)</div>
+<div class="row3">
+<figure><div class="phone"><div class="hud"><span>🎁 Present 3</span><span>Pieces 3 / 4</span></div><div class="stage"><svg class="board" viewBox="-14 -14 140 140"><rect x="-10" y="-10" width="132" height="132" rx="10" fill="#7a5233"/><rect x="0" y="0" width="112" height="112" rx="4" fill="#c9a77d"/><path d="M28 0V112M0 28H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M56 0V112M0 56H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M84 0V112M0 84H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><g transform="translate(0 0)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="0" y="28" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="28" y="28" width="28.5" height="28.5" fill="url(#p-stripe)"/><path d="M0 0h28M0 0v28M28 0h28M56 0v28M0 56h28M0 28v28M28 56h28M56 28v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><g transform="translate(56 0)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="0" y="28" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="28" y="28" width="28.5" height="28.5" fill="url(#p-stars)"/><path d="M0 0h28M0 0v28M28 0h28M56 0v28M0 56h28M0 28v28M28 56h28M56 28v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><g transform="translate(0 56)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="56" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="84" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0h28M56 28h28M84 0h28M84 28h28M112 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><rect x="1" y="85" width="110" height="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/></svg><div class="dog"><svg viewBox="45 30 250 262" role="img" aria-label="Golden retriever">
+  <defs>
+    <radialGradient id="fur" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#d9953a"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="100" ry="10" fill="#0004"/>
+  <g stroke="#8a5520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path class="tail" d="M205 245 C250 250 285 215 270 170 C267 188 258 190 262 178 C246 196 248 208 236 205 C238 218 222 222 205 222Z" fill="#e3a54a"/>
+    <!-- haunches and body -->
+    <ellipse cx="97" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <ellipse cx="203" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <path d="M110 150 C80 185 82 245 100 268 L200 268 C218 245 220 185 190 150Z" fill="url(#fur)"/>
+    <!-- fluffy chest -->
+    <path d="M118 170 Q150 190 182 170 Q184 195 172 200 L178 212 L164 212 L162 228 L150 216 L138 228 L136 212 L122 212 L128 200 Q116 195 118 170Z" fill="#fbe0a6" stroke="none"/>
+    <!-- front legs and paws -->
+    <path d="M118 212 L116 264 M147 225 L147 264 M153 225 L153 264 M182 212 L184 264" fill="none"/>
+    <ellipse cx="128" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <ellipse cx="172" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <path d="M121 269v7M133 269v7M167 269v7M179 269v7" fill="none"/>
+    <!-- collar -->
+    <path d="M104 160 Q150 196 196 160 L192 175 Q150 208 108 175Z" fill="#c8202f"/>
+    <circle cx="150" cy="196" r="10" fill="#ffd447"/>
+    <path d="M144 198h12" fill="none"/>
+    <!-- head -->
+    <path d="M150 42 C99 42 87 82 90 116 C92 152 117 178 150 178 C183 178 208 152 210 116 C213 82 201 42 150 42Z" fill="url(#fur)"/>
+    <path class="ear-l" d="M108 62 C74 62 58 105 62 142 C64 164 85 165 94 148 C104 128 101 100 120 74Z" fill="#c97f2c"/>
+    <path class="ear-r" d="M192 62 C226 62 242 105 238 142 C236 164 215 165 206 148 C196 128 199 100 180 74Z" fill="#c97f2c"/>
+  </g>
+  <!-- muzzle -->
+  <ellipse cx="150" cy="136" rx="39" ry="28" fill="#fbe0a6"/>
+  <path d="M125 151 Q150 172 175 151 Q163 160 150 148 Q137 160 125 151Z" fill="#5a2c20"/>
+  <!-- tongue sits over the open mouth, so it comes out from inside it -->
+  <g class="tongue">
+    <path d="M137 156 C137 170 137 183 150 183 C163 183 163 170 163 156 Q150 150 137 156Z" fill="#f27d8b" stroke="#a83e52" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 158v15" fill="none" stroke="#c9566a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <path d="M132 114 Q150 106 168 114 Q168 128 150 134 Q132 128 132 114Z" fill="#2d1c16"/>
+  <ellipse cx="143" cy="115" rx="6" ry="3" fill="#fff7"/>
+  <path d="M150 133v15M123 150 Q137 163 150 148 Q163 163 177 150" fill="none" stroke="#6b3d1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <g fill="#2d1c16"><ellipse cx="122" cy="100" rx="9" ry="11"/><ellipse cx="178" cy="100" rx="9" ry="11"/></g>
+  <g fill="#fff"><circle cx="125" cy="96" r="3.5"/><circle cx="181" cy="96" r="3.5"/></g>
+  <path d="M111 83 Q121 75 132 81M168 81 Q179 75 189 83" fill="none" stroke="#a8661f" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div><div class="birdbox"><svg viewBox="20 10 265 255" role="img" aria-label="Hoffmann's conure in a Santa hat">
+  <g class="bird" stroke="#1f4a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M110 180 L28 248 L52 246 L46 262 L72 245 L80 255 L140 200Z" fill="#8e2f34" stroke="#511a1d"/>
+    <path d="M118 188 L52 246M126 195 L72 245" fill="none" stroke="#b9525a"/>
+    <!-- body -->
+    <path d="M205 92 C245 120 238 185 195 210 C160 231 112 218 100 188 C112 160 135 138 160 120Z" fill="#4caf3f"/>
+    <!-- chest -->
+    <path d="M206 140 C232 150 224 188 198 204 C181 213 166 210 158 204 C186 192 198 168 206 140Z" fill="#7cc84a" stroke="none"/>
+    <!-- feet -->
+    <path d="M160 216v14l-8 7M160 230l9 7M185 211v14l-8 7M185 225l9 7" fill="none" stroke="#5c5560" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="202" cy="100" r="47" fill="#5cc24a"/>
+    <path d="M158 84 C164 48 232 40 246 84 C225 70 190 70 158 84Z" fill="#456b34" stroke="none"/>
+    <!-- red ear patch -->
+    <path d="M168 106 C174 91 198 94 203 107 C202 123 180 129 170 119Z" fill="#d9482b" stroke="none"/>
+    <path d="M176 109l9 2M181 118l9 -1M189 103l7 4" fill="none" stroke="#f08a3c" stroke-width="2.5"/>
+    <!-- eye -->
+    <circle cx="219" cy="95" r="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+    <circle cx="221" cy="95" r="8.5" fill="#1b120d" stroke="none"/>
+    <circle cx="224" cy="92" r="3" fill="#fff" stroke="none"/>
+    <!-- beak -->
+    <path d="M241 98 C266 94 277 118 258 140 C259 128 251 122 240 123 C246 115 246 106 241 98Z" fill="#eadcc2" stroke="#7a6650"/>
+    <path d="M240 123 C251 122 257 129 253 135 C245 139 238 133 240 123Z" fill="#cfbd9e" stroke="#7a6650"/>
+    <path d="M243 102 q16 3 18 17" fill="none" stroke="#fff8ea"/>
+    <!-- Santa hat -->
+    <path d="M170 65 C170 28 196 14 214 22 C190 14 148 20 132 66 C148 40 158 48 170 65Z" fill="#c8202f" stroke="#7d101b"/>
+    <path d="M170 66 C172 30 214 16 230 62Z" fill="#d92838" stroke="#7d101b"/>
+    <path d="M166 62 Q198 40 236 59 Q244 70 233 74 Q200 57 170 76 Q158 74 166 62Z" fill="#fff" stroke="#c5cfe0"/>
+    <circle cx="132" cy="68" r="13" fill="#fff" stroke="#c5cfe0"/>
+    <!-- wing -->
+    <g class="wing">
+      <!-- blue flight feathers -->
+      <path d="M180 142 C150 112 90 108 42 130 C58 136 56 144 50 150 C68 150 70 158 64 166 C84 163 88 170 86 178 C122 190 166 176 180 142Z" fill="#2f7fc4" stroke="#17456f"/>
+      <!-- sulphur-yellow wing patch -->
+      <path d="M180 142 C153 114 105 112 68 130 C80 137 77 143 72 149 C87 149 89 156 85 163 C101 161 105 167 103 173 C137 183 169 170 180 142Z" fill="#ffd91f" stroke="#a87f00"/>
+      <!-- green shoulder -->
+      <path d="M180 142 C163 120 132 117 110 128 C119 133 118 138 114 142 C126 142 128 147 126 152 C145 161 170 160 180 142Z" fill="#3f9c36"/>
+      <path d="M92 142l22 6M104 156l24 4M127 137q15 9 31 4" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg></div></div><div class="msg">Drag a piece in. Tap it to turn it.</div><div class="tray"><div class="sel"><svg class="piece" width="112" height="28" viewBox="0 0 112 28"><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="56" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="84" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0h28M56 28h28M84 0h28M84 28h28M112 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></svg></div></div></div><figcaption>Playing: paper pieces are placed on the box. One row is left to cover. Tap a piece to turn it.</figcaption></figure>
+<figure><div class="phone"><div class="hud"><span>🎁 Present 3</span><span>Wrapped! ⭐</span></div><div class="stage"><svg class="board" viewBox="-14 -14 140 140"><rect x="-10" y="-10" width="132" height="132" rx="10" fill="#7a5233"/><rect x="0" y="0" width="112" height="112" rx="4" fill="#c9a77d"/><path d="M28 0V112M0 28H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M56 0V112M0 56H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M84 0V112M0 84H112" stroke="#a88457" stroke-width="1.5" stroke-dasharray="4 4"/><g transform="translate(0 0)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="0" y="28" width="28.5" height="28.5" fill="url(#p-stripe)"/><rect x="28" y="28" width="28.5" height="28.5" fill="url(#p-stripe)"/><path d="M0 0h28M0 0v28M28 0h28M56 0v28M0 56h28M0 28v28M28 56h28M56 28v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><g transform="translate(56 0)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="0" y="28" width="28.5" height="28.5" fill="url(#p-stars)"/><rect x="28" y="28" width="28.5" height="28.5" fill="url(#p-stars)"/><path d="M0 0h28M0 0v28M28 0h28M56 0v28M0 56h28M0 28v28M28 56h28M56 28v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><g transform="translate(0 56)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="56" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><rect x="84" y="0" width="28.5" height="28.5" fill="url(#p-dots)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0h28M56 28h28M84 0h28M84 28h28M112 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><g transform="translate(0 84)"><g><rect x="0" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="28" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="56" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><rect x="84" y="0" width="28.5" height="28.5" fill="url(#p-plaid)"/><path d="M0 0h28M0 28h28M0 0v28M28 0h28M28 28h28M56 0h28M56 28h28M84 0h28M84 28h28M112 0v28" stroke="#000a" stroke-width="3" stroke-linecap="square" fill="none"/></g></g><rect x="50" y="-10" width="12" height="132" fill="#ffd447cc" stroke="#b8860b" stroke-width="2"/><rect x="-10" y="50" width="132" height="12" fill="#ffd447" stroke="#b8860b" stroke-width="2"/>
+    <g transform="translate(56 56) scale(.7)"><path d="M0 0C-22-34-52-30-46-8-42 8-14 6 0 0Z" fill="#ffd447" stroke="#b8860b" stroke-width="3"/><path d="M0 0C22-34 52-30 46-8 42 8 14 6 0 0Z" fill="#ffd447" stroke="#b8860b" stroke-width="3"/><circle r="9" fill="#e8b92b" stroke="#b8860b" stroke-width="3"/></g></svg><div class="dog"><svg viewBox="45 30 250 262" role="img" aria-label="Golden retriever">
+  <defs>
+    <radialGradient id="fur" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#d9953a"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="278" rx="100" ry="10" fill="#0004"/>
+  <g stroke="#8a5520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path class="tail" d="M205 245 C250 250 285 215 270 170 C267 188 258 190 262 178 C246 196 248 208 236 205 C238 218 222 222 205 222Z" fill="#e3a54a"/>
+    <!-- haunches and body -->
+    <ellipse cx="97" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <ellipse cx="203" cy="238" rx="37" ry="35" fill="#d9953a"/>
+    <path d="M110 150 C80 185 82 245 100 268 L200 268 C218 245 220 185 190 150Z" fill="url(#fur)"/>
+    <!-- fluffy chest -->
+    <path d="M118 170 Q150 190 182 170 Q184 195 172 200 L178 212 L164 212 L162 228 L150 216 L138 228 L136 212 L122 212 L128 200 Q116 195 118 170Z" fill="#fbe0a6" stroke="none"/>
+    <!-- front legs and paws -->
+    <path d="M118 212 L116 264 M147 225 L147 264 M153 225 L153 264 M182 212 L184 264" fill="none"/>
+    <ellipse cx="128" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <ellipse cx="172" cy="267" rx="23" ry="12" fill="#f4c56a"/>
+    <path d="M121 269v7M133 269v7M167 269v7M179 269v7" fill="none"/>
+    <!-- collar -->
+    <path d="M104 160 Q150 196 196 160 L192 175 Q150 208 108 175Z" fill="#c8202f"/>
+    <circle cx="150" cy="196" r="10" fill="#ffd447"/>
+    <path d="M144 198h12" fill="none"/>
+    <!-- head -->
+    <path d="M150 42 C99 42 87 82 90 116 C92 152 117 178 150 178 C183 178 208 152 210 116 C213 82 201 42 150 42Z" fill="url(#fur)"/>
+    <path class="ear-l" d="M108 62 C74 62 58 105 62 142 C64 164 85 165 94 148 C104 128 101 100 120 74Z" fill="#c97f2c"/>
+    <path class="ear-r" d="M192 62 C226 62 242 105 238 142 C236 164 215 165 206 148 C196 128 199 100 180 74Z" fill="#c97f2c"/>
+  </g>
+  <!-- muzzle -->
+  <ellipse cx="150" cy="136" rx="39" ry="28" fill="#fbe0a6"/>
+  <path d="M125 151 Q150 172 175 151 Q163 160 150 148 Q137 160 125 151Z" fill="#5a2c20"/>
+  <!-- tongue sits over the open mouth, so it comes out from inside it -->
+  <g class="tongue">
+    <path d="M137 156 C137 170 137 183 150 183 C163 183 163 170 163 156 Q150 150 137 156Z" fill="#f27d8b" stroke="#a83e52" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 158v15" fill="none" stroke="#c9566a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <path d="M132 114 Q150 106 168 114 Q168 128 150 134 Q132 128 132 114Z" fill="#2d1c16"/>
+  <ellipse cx="143" cy="115" rx="6" ry="3" fill="#fff7"/>
+  <path d="M150 133v15M123 150 Q137 163 150 148 Q163 163 177 150" fill="none" stroke="#6b3d1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <g fill="#2d1c16"><ellipse cx="122" cy="100" rx="9" ry="11"/><ellipse cx="178" cy="100" rx="9" ry="11"/></g>
+  <g fill="#fff"><circle cx="125" cy="96" r="3.5"/><circle cx="181" cy="96" r="3.5"/></g>
+  <path d="M111 83 Q121 75 132 81M168 81 Q179 75 189 83" fill="none" stroke="#a8661f" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div><div class="birdbox"><svg viewBox="20 10 265 255" role="img" aria-label="Hoffmann's conure in a Santa hat">
+  <g class="bird" stroke="#1f4a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M110 180 L28 248 L52 246 L46 262 L72 245 L80 255 L140 200Z" fill="#8e2f34" stroke="#511a1d"/>
+    <path d="M118 188 L52 246M126 195 L72 245" fill="none" stroke="#b9525a"/>
+    <!-- body -->
+    <path d="M205 92 C245 120 238 185 195 210 C160 231 112 218 100 188 C112 160 135 138 160 120Z" fill="#4caf3f"/>
+    <!-- chest -->
+    <path d="M206 140 C232 150 224 188 198 204 C181 213 166 210 158 204 C186 192 198 168 206 140Z" fill="#7cc84a" stroke="none"/>
+    <!-- feet -->
+    <path d="M160 216v14l-8 7M160 230l9 7M185 211v14l-8 7M185 225l9 7" fill="none" stroke="#5c5560" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="202" cy="100" r="47" fill="#5cc24a"/>
+    <path d="M158 84 C164 48 232 40 246 84 C225 70 190 70 158 84Z" fill="#456b34" stroke="none"/>
+    <!-- red ear patch -->
+    <path d="M168 106 C174 91 198 94 203 107 C202 123 180 129 170 119Z" fill="#d9482b" stroke="none"/>
+    <path d="M176 109l9 2M181 118l9 -1M189 103l7 4" fill="none" stroke="#f08a3c" stroke-width="2.5"/>
+    <!-- eye -->
+    <circle cx="219" cy="95" r="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+    <circle cx="221" cy="95" r="8.5" fill="#1b120d" stroke="none"/>
+    <circle cx="224" cy="92" r="3" fill="#fff" stroke="none"/>
+    <!-- beak -->
+    <path d="M241 98 C266 94 277 118 258 140 C259 128 251 122 240 123 C246 115 246 106 241 98Z" fill="#eadcc2" stroke="#7a6650"/>
+    <path d="M240 123 C251 122 257 129 253 135 C245 139 238 133 240 123Z" fill="#cfbd9e" stroke="#7a6650"/>
+    <path d="M243 102 q16 3 18 17" fill="none" stroke="#fff8ea"/>
+    <!-- Santa hat -->
+    <path d="M170 65 C170 28 196 14 214 22 C190 14 148 20 132 66 C148 40 158 48 170 65Z" fill="#c8202f" stroke="#7d101b"/>
+    <path d="M170 66 C172 30 214 16 230 62Z" fill="#d92838" stroke="#7d101b"/>
+    <path d="M166 62 Q198 40 236 59 Q244 70 233 74 Q200 57 170 76 Q158 74 166 62Z" fill="#fff" stroke="#c5cfe0"/>
+    <circle cx="132" cy="68" r="13" fill="#fff" stroke="#c5cfe0"/>
+    <!-- wing -->
+    <g class="wing">
+      <!-- blue flight feathers -->
+      <path d="M180 142 C150 112 90 108 42 130 C58 136 56 144 50 150 C68 150 70 158 64 166 C84 163 88 170 86 178 C122 190 166 176 180 142Z" fill="#2f7fc4" stroke="#17456f"/>
+      <!-- sulphur-yellow wing patch -->
+      <path d="M180 142 C153 114 105 112 68 130 C80 137 77 143 72 149 C87 149 89 156 85 163 C101 161 105 167 103 173 C137 183 169 170 180 142Z" fill="#ffd91f" stroke="#a87f00"/>
+      <!-- green shoulder -->
+      <path d="M180 142 C163 120 132 117 110 128 C119 133 118 138 114 142 C126 142 128 147 126 152 C145 161 170 160 180 142Z" fill="#3f9c36"/>
+      <path d="M92 142l22 6M104 156l24 4M127 137q15 9 31 4" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg></div></div><div class="msg win">Perfectly wrapped! 🎀</div><div class="tray"><div class="lbl">Next present ➜</div></div></div><figcaption>Done: ribbon and bow appear over the paper.</figcaption></figure>
+</div></body></html>
