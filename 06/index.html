@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f1f" />
+    <title>A Christmas Carol</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The story itself stores nothing.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="world"></div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <div id="ui">
+        <div id="topbar">
+          <span id="stave" aria-live="polite"></span>
+          <button id="btn-music" class="round" aria-pressed="true" aria-label="Music">♫</button>
+          <button id="btn-sfx" class="round" aria-pressed="true" aria-label="Sound effects">🔊</button>
+        </div>
+        <div id="hint" aria-live="polite"></div>
+        <div id="caption" aria-live="polite"><div class="speaker"></div><div class="text"></div><div class="more" aria-hidden="true">tap ▸</div></div>
+      </div>
+      <div id="card"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -41,6 +41,7 @@ and fill in the live link once it's deployed.
 | 3 | Jingle Bell Echo | Repeat the pattern (sound and colour memory) | The conure plays the opening line of a real carol (Jingle Bells, Silent Night, Deck the Halls) on six bells; the player rings it back as it grows | https://1a5381cb.sandbox.jonhearn.com/ |
 | 4 | Wrap It Up | Drag-and-fit shape puzzle | Cover every square of each present with pieces of wrapping paper (tap to turn, drag to place); 8 presents from 3×3 to 5×6; the conure gives hints | https://02a5306d.sandbox.jonhearn.com/ |
 | 5 | Christmas Word Search | Drag-to-select word search | Five themed puzzles (Tree, Kitchen, Winter, North Pole, Pets) from 7×7 to 9×10; every puzzle mixes across, down and diagonal words (more diagonals later, backwards from puzzle 4); the conure flashes a hint letter | https://241c05a9.sandbox.jonhearn.com/ |
+| 6 | A Christmas Carol | Interactive animated story (one tap, drag or wipe per scene) | Dickens retold in five staves with a cat Scrooge, mouse Cratchits, the conure as Christmas Past and the dog as Christmas Present (both under Yet to Come's hood); synthesised carols and sound effects | https://c6f1dafd.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
