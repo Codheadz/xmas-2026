@@ -15,6 +15,22 @@ its own Sandbox `CLAUDE.md`.
 - Propose an idea first. Show new artwork as a preview for approval before
   building a game around it.
 
+## Style: days 7 to 13 are 3D (three.js)
+
+Jon's choice on 5 December: the next seven days use three.js (installed
+from npm and bundled by Vite) instead of the 2D SVG and canvas style.
+The mascots need 3D versions, built from simple shapes in code. Show them
+as a preview for approval first, then reuse them on each 3D day. Keep scenes
+low-poly and limit the pixel ratio so they run smoothly on phones.
+
+- 3D mascots, approved 5 December: `07/src/mascots3d.js` (`createDog`,
+  `createConure`, `createSledge`, plus the `maker`/`toon` helpers for outlined
+  toon-shaded parts). Copy this file into each new 3D day.
+- Spin-around preview with every animation: `07/mascots-preview.html`.
+- No Blender: everything is built from simple shapes in code.
+- Watch draw calls (`renderer.info.render.calls`). Day 7 started at 765 and
+  dropped to about 310 once the scenery trees became an `InstancedMesh`.
+
 ## Mascots
 
 Approved on 1 December. Reuse them rather than redrawing.
@@ -42,6 +58,7 @@ and fill in the live link once it's deployed.
 | 4 | Wrap It Up | Drag-and-fit shape puzzle | Cover every square of each present with pieces of wrapping paper (tap to turn, drag to place); 8 presents from 3×3 to 5×6; the conure gives hints | https://02a5306d.sandbox.jonhearn.com/ |
 | 5 | Christmas Word Search | Drag-to-select word search | Five themed puzzles (Tree, Kitchen, Winter, North Pole, Pets) from 7×7 to 9×10; every puzzle mixes across, down and diagonal words (more diagonals later, backwards from puzzle 4); the conure flashes a hint letter | https://241c05a9.sandbox.jonhearn.com/ |
 | 6 | A Christmas Carol | Interactive animated story (one tap, drag or wipe per scene) | Dickens retold in five staves with a cat Scrooge, mouse Cratchits, the conure as Christmas Past and the dog as Christmas Present (both under Yet to Come's hood); synthesised carols and sound effects | https://c6f1dafd.sandbox.jonhearn.com/ |
+| 7 | Sledge Run | Swipe-to-steer 3D downhill runner (first three.js day) | The dog sledges down an endless hill, dodging trees, snowmen and rocks, grabbing presents and jumping ramps; the conure flies alongside calling "Go left!" or "Go right!"; 3 hearts, speed builds, best score kept | https://e50aac56.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
@@ -67,3 +84,9 @@ Headless Chrome on Windows can take screenshots from WSL. On day 1 it barely
 ran animation frames, so the test drove `requestAnimationFrame` with a timer.
 The canvas also came out blank in some shots until it was copied into an
 image (`toDataURL`) before capture.
+
+On day 7 (three.js) `--virtual-time-budget` screenshots stalled on a page
+that animates nonstop. `07/dev/shot.mjs` works better: it starts headless
+Chrome with a debugging port, waits in real time, can run JS first (for
+example `__game.start()`) and saves a screenshot. Run one at a time because
+they share a port. Use a 390×780 viewport for phone checks.

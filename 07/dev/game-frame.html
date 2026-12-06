@@ -1,0 +1,10 @@
+<!doctype html><body style="margin:0;background:#333;display:flex;gap:10px">
+<iframe src="/" width="390" height="780" style="border:0"></iframe>
+<iframe id="b" src="/" width="390" height="780" style="border:0"></iframe>
+<script>
+const b = document.getElementById('b');
+b.onload = () => setTimeout(() => {
+  const g = b.contentWindow.__game; g.start(); window.g = g; setInterval(() => { g.state.hearts = 3; }, 100);
+  let dir = 1; setInterval(() => { g.state.target = Math.sin(performance.now()/700) * 1.8; }, 50);
+}, 300);
+</script></body>

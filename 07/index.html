@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7fb0e0" />
+    <title>Sledge Run</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps a best score, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div id="hearts" aria-label="Lives"></div>
+        <div class="stat" id="presents-stat"><span class="icon">🎁</span><span id="presents">0</span></div>
+        <div class="stat"><span id="metres">0</span><small>m</small></div>
+      </div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" aria-live="polite"></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Sledge Run</h1>
+          <p>Steer the sledge down the hill. Dodge trees, snowmen and rocks, grab presents, and hit the ramps for big air!</p>
+          <p class="how"><b>Drag</b> left and right to steer<span class="keys"> (or use the arrow keys)</span>. Listen out for the conure's tips.</p>
+          <p id="best-title" class="best"></p>
+          <button id="start" class="big">Let's go!</button>
+        </div>
+      </section>
+
+      <section id="over" class="overlay" hidden>
+        <div class="card">
+          <h2 id="over-title">Wipe out!</h2>
+          <div class="scores">
+            <div><span id="o-presents">0</span><small>presents</small></div>
+            <div><span id="o-metres">0</span><small>metres</small></div>
+            <div class="total"><span id="o-score">0</span><small>score</small></div>
+          </div>
+          <p id="o-best" class="best"></p>
+          <button id="again" class="big">Go again</button>
+        </div>
+      </section>
+
+      <section id="paused" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="resume" class="big">Keep sledging</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

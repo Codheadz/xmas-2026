@@ -1,0 +1,6 @@
+<!doctype html><body style="margin:0;background:#333">
+<iframe id="f" src="/mascots-preview.html" width="700" height="700" style="border:0"></iframe>
+<script>
+const f = document.getElementById('f');
+setInterval(() => { const p = f.contentWindow.__preview; if (p) p.dog.play('hop', p.now() - 0.33); }, 30);
+</script></body>

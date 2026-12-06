@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>3D Mascots Preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3f5; font-family: system-ui, sans-serif; }
+      canvas { display: block; touch-action: none; }
+      .panel { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; background: linear-gradient(#fff0, #fffc 40%); }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+      .row b { font-size: 13px; color: #3a2a20; margin-right: 2px; }
+      button { font: 600 14px system-ui; border: 0; border-radius: 999px; padding: 9px 14px; color: #fff;
+        background: #c8202f; box-shadow: 0 2px 0 #7d101b; }
+      button.green { background: #3f9c36; box-shadow: 0 2px 0 #1f4a25; }
+      button.grey { background: #5b6b7c; box-shadow: 0 2px 0 #2f3a46; }
+      button[aria-pressed="true"] { outline: 3px solid #ffd447; }
+      @media (max-width: 480px) { .panel { gap: 6px; padding-left: 8px; padding-right: 8px; } .row { gap: 5px; }
+        button { font-size: 13px; padding: 8px 11px; } .row b { width: 100%; text-align: center; } }
+      .hint { position: fixed; top: 12px; left: 0; right: 0; text-align: center; color: #3a4a5c; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="hint">Drag to spin · pinch to zoom</div>
+    <div class="panel">
+      <div class="row"><b>Dog</b>
+        <button data-dog="wag">Wag</button><button data-dog="hop">Hop</button>
+        <button data-dog="pant">Pant</button><button data-dog-toggle="run" aria-pressed="false">Run</button></div>
+      <div class="row"><b>Conure</b>
+        <button class="green" data-bird="flap">Flap</button><button class="green" data-bird="bob">Bob</button>
+        <button class="green" data-bird="hop">Hop</button><button class="green" data-bird-toggle="fly" aria-pressed="false">Fly</button></div>
+      <div class="row"><button class="grey" id="sledge" aria-pressed="false">Ride the sledge</button></div>
+    </div>
+    <script type="module" src="/src/preview.js"></script>
+  </body>
+</html>

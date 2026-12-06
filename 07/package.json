@@ -1,0 +1,18 @@
+{
+  "name": "sandbox-starter",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Generic, unbound Sandbox POC starter (Milestone 4.1). Downloading/unzipping this template creates no project — see sandbox.json and CLAUDE.md.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}
