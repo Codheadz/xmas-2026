@@ -59,6 +59,7 @@ and fill in the live link once it's deployed.
 | 5 | Christmas Word Search | Drag-to-select word search | Five themed puzzles (Tree, Kitchen, Winter, North Pole, Pets) from 7×7 to 9×10; every puzzle mixes across, down and diagonal words (more diagonals later, backwards from puzzle 4); the conure flashes a hint letter | https://241c05a9.sandbox.jonhearn.com/ |
 | 6 | A Christmas Carol | Interactive animated story (one tap, drag or wipe per scene) | Dickens retold in five staves with a cat Scrooge, mouse Cratchits, the conure as Christmas Past and the dog as Christmas Present (both under Yet to Come's hood); synthesised carols and sound effects | https://c6f1dafd.sandbox.jonhearn.com/ |
 | 7 | Sledge Run | Swipe-to-steer 3D downhill runner (first three.js day) | The dog sledges down an endless hill, dodging trees, snowmen and rocks, grabbing presents and jumping ramps; the conure flies alongside calling "Go left!" or "Go right!"; 3 hearts, speed builds, best score kept | https://e50aac56.sandbox.jonhearn.com/ |
+| 8 | Tree Topper Stack | Timed-tap stacking (3D) | Presents slide across the top of a tower on a snowy stump; tap to drop, overhangs are chopped off, three perfect drops in a row make the present grow again; the conure cheers and puts a star on top at the end while the dog watches; best tower kept | https://77bfbe18.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
@@ -67,7 +68,6 @@ replaced in the same app by the word search. The old source is in `_retired/squa
 
 | Idea | Main mechanic | Summary |
 |---|---|---|
-| Tree Topper Stack | Timed-tap stacking | Drop presents into a tall tower while the dog watches nervously |
 | Bauble Thief | Visual memory | Memorise the tree, then spot which bauble the conure took |
 | Paw-some Words | Letter wheel | Swipe a wreath of letters to make words the dog fetches. Needs a good dictionary. Word games may need care: Jon didn't enjoy the Wordle-style one |
 
