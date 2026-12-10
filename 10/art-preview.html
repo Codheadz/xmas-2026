@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Advent Pairs art preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #3a1418; font-family: "Trebuchet MS", system-ui, sans-serif; }
+      canvas { display: block; position: fixed; inset: 0; }
+      #bar { position: fixed; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+      #bar button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 8px 14px; background: #fff7e0; color: #5a2410; box-shadow: 0 2px 0 #b07a3a; }
+      #bar button.on { background: #ffd447; }
+      #labels { position: fixed; inset: 0; pointer-events: none; }
+      #labels span { position: absolute; transform: translate(-50%, 0); color: #fff7e0; font-weight: 700; font-size: 13px; text-shadow: 0 1px 2px #000; }
+    </style>
+  </head>
+  <body>
+    <div id="labels"></div>
+    <div id="bar">
+      <button id="v-cal" class="on">Calendar</button>
+      <button id="v-pics">Pictures</button>
+      <button id="open-all">Open all</button>
+      <button id="close-all">Close all</button>
+    </div>
+    <script type="module" src="/src/preview.js"></script>
+  </body>
+</html>
