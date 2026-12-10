@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#33407e" />
+    <title>Wreath Flight</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps a best score, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div id="hearts" aria-label="Lives"></div>
+        <div class="stat" id="combo-stat"><span id="combo">×1</span></div>
+        <div class="stat" id="score-stat"><span id="score">0</span></div>
+      </div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="bark" class="bubble dog" aria-live="polite"></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Wreath Flight</h1>
+          <p>Fly the conure through the Christmas wreaths over the village. Go through the middle for a perfect, and keep a streak going to score more.</p>
+          <p class="how"><b>Drag</b> anywhere to fly up, down, left and right<span class="keys"> (or use the arrow keys)</span>. The ring inside a wreath lights up gold when you're lined up.</p>
+          <p class="how">Miss a wreath or hit a grumpy snow cloud and you lose a heart. Golden wreaths give one back.</p>
+          <p id="best-title" class="best"></p>
+          <button id="start" class="big">Fly!</button>
+        </div>
+      </section>
+
+      <section id="over" class="overlay" hidden>
+        <div class="card">
+          <h2 id="over-title">Feathers ruffled!</h2>
+          <div class="scores">
+            <div><span id="o-wreaths">0</span><small>wreaths</small></div>
+            <div><span id="o-combo">0</span><small>best streak</small></div>
+            <div class="total"><span id="o-score">0</span><small>score</small></div>
+          </div>
+          <p id="o-best" class="best"></p>
+          <button id="again" class="big">Fly again</button>
+        </div>
+      </section>
+
+      <section id="paused" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="resume" class="big">Keep flying</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
