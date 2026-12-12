@@ -1,0 +1,119 @@
+// Twelve ponds, found by dev/gen.mjs and checked by its solver. `par` is the
+// fewest moves possible (the solver works it out again at load time; the
+// test in dev/check.mjs makes sure they agree). `tip` is what the conure
+// says when a new idea appears.
+export const LEVELS = [
+  { name: 'First Skate', par: 3, tip: 'Swipe to slide! The dog only stops when it bumps into something.', map: `
+TR.P.
+...R.
+.....
+.....
+R..D.
+.....` },
+  { name: 'Rocky Corner', par: 4, map: `
+.....
+...R.
+T..PS
+..T..
+.....
+.D...
+R..T.` },
+  { name: 'Snowman Lane', par: 5, map: `
+T.....
+....R.
+......
+...ST.
+.R....
+....T.
+.D.RP.` },
+  { name: 'Soft Landing', par: 6, tip: 'See the snow patch? The dog stops on soft snow.', map: `
+......
+...P..
+R.....
+...SRS
+.~....
+..R..S
+.R..D.
+......` },
+  { name: 'Snow Drifts', par: 7, tip: 'Holes in the ice stop you too. No swimming!', map: `
+...R..
+......
+.SSTT.
+....R.
+......
+~..O.~
+..DSP.
+..T...` },
+  { name: 'Thin Ice', par: 6, tip: 'Cracked ice breaks once you slide off it, so you can only cross it once!', map: `
+....R.R
+.C.T...
+T....T.
+....R..
+..PS...
+...C...
+.D.....
+....R..` },
+  { name: 'Crackle Pond', par: 8, map: `
+T.....S
+.......
+.R.R.~.
+....R.C
+.R.S...
+.......
+.PC...O
+.TD..R.
+......C` },
+  { name: 'Two Gifts', par: 8, tip: 'Two presents! Pick them both up.', map: `
+R......
+..R..P.
+....R..
+T..R...
+.O..T..
+R....~.
+.......
+..D..R.
+..PR...` },
+  { name: 'Careful Now', par: 9, map: `
+C......
+.T.....
+...T.P.
+S.PRR..
+R...C..
+S......
+..~..O.
+....D..
+T.S...C` },
+  { name: 'Holly Hollow', par: 10, map: `
+.T.S...
+.O....T
+....R..
+~T.PS..
+.PR....
+.......
+O......
+...~C.R
+...C.R.
+D..T...` },
+  { name: 'Three Wishes', par: 11, tip: 'Three presents this time!', map: `
+......R
+.......
+.RP..~.
+POT...C
+......T
+..~....
+RS.C..P
+..T....
+T..D.T.
+.R.....` },
+  { name: 'Grand Finale', par: 12, tip: 'The last pond. Take it slowly!', map: `
+R..O...
+.......
+.S.OS..
+PR...CT
+TS~....
+...P.~.
+R....C.
+..T...C
+T.....T
+..DCP..` }
+];

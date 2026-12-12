@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a9c4e6" />
+    <title>Frozen Pond</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps each pond's best stars, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div class="stat"><small>Pond</small><span id="pond">1</span></div>
+        <div class="stat"><small>Moves</small><span id="moves">0</span></div>
+        <div class="stat" id="par-stat"><span class="mini-stars">★★★</span><small>in</small><span id="par">3</span></div>
+      </div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="bark" class="bubble dog" aria-live="polite"></div>
+
+      <div id="bar" hidden>
+        <button id="b-menu" class="tool" aria-label="All ponds"><span>☰</span><small>Ponds</small></button>
+        <button id="b-undo" class="tool" aria-label="Undo"><span>↶</span><small>Undo</small></button>
+        <button id="b-reset" class="tool" aria-label="Start again"><span>↻</span><small>Restart</small></button>
+        <button id="b-hint" class="tool hint" aria-label="Hint"><span>💡</span><small>Hint</small></button>
+      </div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Frozen Pond</h1>
+          <p>The presents are out on the ice, and the dog can't stop sliding!</p>
+          <p class="how"><b>Swipe</b> to send the dog sliding. It keeps going until it bumps into a rock, a snowman, a tree or the bank.</p>
+          <p class="how">Pick up every present in as few moves as you can for <b>three stars</b>. The conure has hints if you get stuck.</p>
+          <div id="levels" class="levels"></div>
+          <button id="start" class="big">Let's slide!</button>
+        </div>
+      </section>
+
+      <section id="done" class="overlay low" hidden>
+        <div class="card">
+          <h2 id="done-title">Pond solved!</h2>
+          <div id="stars" class="stars"></div>
+          <p id="d-moves" class="result"></p>
+          <p id="d-note" class="how"></p>
+          <button id="next" class="big">Next pond</button>
+          <div class="row">
+            <button id="again" class="small">Try again</button>
+            <button id="all" class="small">All ponds</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "projectId": "cfcdc395",
+  "url": "https://cfcdc395.sandbox.jonhearn.com/"
+}
