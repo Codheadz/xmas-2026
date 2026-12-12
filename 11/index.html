@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a9c4e6" />
+    <title>Snowball Toss</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps a best score, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div class="stat"><small>Round</small><span id="round">1/3</span></div>
+        <div class="stat" id="time-stat"><small>⏱</small><span id="time">40</span></div>
+        <div class="stat" id="mult-stat"><span id="mult">×1</span></div>
+        <div class="stat" id="score-stat"><span id="score">0</span></div>
+      </div>
+      <div id="wind" class="wind" hidden></div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="bark" class="bubble dog" aria-live="polite"></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Snowball Toss</h1>
+          <p>It's a snowball fight in the garden! Knock the hats off the snowmen and splat everything that pops up.</p>
+          <p class="how"><b>Flick up</b> the screen to throw. A longer flick throws further, and tilting it left or right aims.</p>
+          <p class="how">Hats score 150, cut-outs 100 and the present on the toy sledge 250. Hit in a row for up to <b>×4</b>. The conure hovers by the <b>gold star</b> for triple points. The dog fetches your misses, so don't hit the dog!</p>
+          <p class="how">Three 40-second rounds. Round 3 is windy.</p>
+          <p id="best-title" class="best"></p>
+          <button id="start" class="big">Let's throw!</button>
+        </div>
+      </section>
+
+      <section id="done" class="overlay low" hidden>
+        <div class="card">
+          <h2 id="done-title">Round done!</h2>
+          <div id="stars" class="stars"></div>
+          <div class="scores">
+            <div><span id="d-hits">0</span><small>hits</small></div>
+            <div><span id="d-streak">0</span><small>best streak</small></div>
+            <div class="total"><span id="d-score">0</span><small>round score</small></div>
+          </div>
+          <p id="d-note" class="how"></p>
+          <p id="d-best" class="best"></p>
+          <button id="next" class="big">Next round</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
