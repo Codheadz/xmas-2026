@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Snowman Roll art preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #a9c4e6; font-family: "Trebuchet MS", system-ui, sans-serif; }
+      canvas { display: block; position: fixed; inset: 0; }
+      #bar { position: fixed; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+      #bar button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 8px 14px; background: #fff7e0; color: #2a3550; box-shadow: 0 2px 0 #6a78a8; }
+      #bar button.on { background: #ffd447; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <button data-v="0" class="on">Front Garden</button>
+      <button data-v="1">Back Garden</button>
+      <button data-v="2">Village Green</button>
+    </div>
+    <script type="module" src="/src/preview.js"></script>
+  </body>
+</html>

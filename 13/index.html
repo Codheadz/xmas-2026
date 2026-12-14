@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a9c4e6" />
+    <title>Snowman Roll</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps each garden's best stars and score, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div class="stat"><small>Garden</small><span id="garden">1/3</span></div>
+        <div class="stat" id="time-stat"><small>⏱</small><span id="time">2:00</span></div>
+        <div class="stat"><small>Score</small><span id="score">0</span></div>
+      </div>
+      <button id="b-menu" class="round menu" aria-label="All gardens">☰</button>
+      <div id="gauge" hidden>
+        <div class="g-top"><b id="g-label">Bottom ball</b><span id="g-say">Roll to grow</span></div>
+        <div class="track"><div id="g-zone"></div><div id="g-mark"></div></div>
+      </div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="bark" class="bubble dog" aria-live="polite"></div>
+      <div id="joy"><div id="knob"></div></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Snowman Roll</h1>
+          <p>Fresh snow in the garden! Let's build a snowman.</p>
+          <p class="how"><b>Drag</b> anywhere to roll the snowball. It picks up snow and grows as it goes.</p>
+          <p class="how">Make a <b>bottom ball</b>, a <b>middle ball</b> and a <b>head</b>. When the size bar says <b>Just right</b>, roll it into the yellow ring. Too big? Bump into a tree to knock some snow off.</p>
+          <div id="levels" class="levels"></div>
+          <button id="start" class="big">Let's roll!</button>
+        </div>
+      </section>
+
+      <section id="done" class="overlay low" hidden>
+        <div class="card">
+          <h2 id="done-title">Snowman built!</h2>
+          <div id="stars" class="stars"></div>
+          <div id="d-lines"></div>
+          <p id="d-note" class="how"></p>
+          <button id="next" class="big">Next garden</button>
+          <div class="row">
+            <button id="again" class="small">Play again</button>
+            <button id="all" class="small">All gardens</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
