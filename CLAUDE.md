@@ -31,6 +31,9 @@ low-poly and limit the pixel ratio so they run smoothly on phones.
 - Watch draw calls (`renderer.info.render.calls`). Day 7 started at 765 and
   dropped to about 310 once the scenery trees became an `InstancedMesh`.
 
+Day 14 went back to 2D SVG (Jon's choice on 14 December). For new days,
+ask Jon which style to use.
+
 ## Mascots
 
 Approved on 1 December. Reuse them rather than redrawing.
@@ -64,6 +67,8 @@ and fill in the live link once it's deployed.
 | 10 | Advent Pairs | Match the pairs (tap two doors, remember what's behind them) (3D) | An advent calendar on a mantelpiece; the conure flies to each tapped door and pulls it open by the knob; matches stay open, wrong pairs shut; four calendars from 12 to all 24 doors, stars for few tries, a streak bonus, one golden pair, one peek per calendar; the dog woofs by the fire; music-box "O Christmas Tree"; public | https://4e55f4a8.sandbox.jonhearn.com/ |
 | 11 | Snowball Toss | Flick-to-throw aiming with arcing physics (3D) | Flick up to throw snowballs across a snowy garden (longer flick = further, tilt = aim, short dotted guide); knock hats off snowmen, hit painted cut-outs (elf, gingerbread, reindeer, penguin) popping up behind snow banks and the present on a toy sledge; streaks up to ×4; the conure hovers by the gold-star target (×3); the dog fetches misses and mustn't be hit; three 40 s rounds, the last one windy; bell "Good King Wenceslas"; public | https://5d43e13f.sandbox.jonhearn.com/ |
 | 12 | Frozen Pond | Ice-sliding grid puzzle (swipe; slide until blocked) (3D) | The dog slides across a frozen pond to pick up presents; rocks, snowmen, trees and holes stop it, snow patches stop it on the spot, cracked ice breaks once crossed; 12 ponds (5×6 to 7×10, up to 3 presents) generated and checked by a BFS solver (`12/dev/gen.mjs`, `12/dev/check.mjs`); stars for the fewest moves, undo/restart, the conure's hint arrow (caps at 2 stars); music-box "O Come, All Ye Faithful"; public | https://cfcdc395.sandbox.jonhearn.com/ |
+| 13 | Snowman Roll | Steer a growing rolling ball (drag joystick) (3D) | Roll a snowball round a snowy garden; it scoops up the snow it rolls over (leaving a grassy trail) and grows; get the bottom, middle and head each into its size band (size bar, ghost ball at the ring) and roll it into the yellow ring to stack them; hard bumps knock snow off; candy canes and presents stick to the ball for points; three gardens (open lawn with a path, hedges with a narrow gate, village green with a slippery pond and deep drifts) against the clock; the conure drops on the top hat, the dog chases the ball; plucked "Joy to the World"; public | https://e0561f86.sandbox.jonhearn.com/ |
+| 14 | Light the Tree | Rotate-the-tiles circuit puzzle (tap to turn; connect everything to the source) (back to 2D SVG) | Tap wire tiles on a tiered Christmas tree to turn them and join every tile to the plug in the pot; loose ends are fairy bulbs that light up (rising chime) and the star tops it; 10 trees (10 to 62 tiles) generated fresh each game as a random spanning tree (`14/dev/check.mjs`); a few taped tiles start right; stars for taps against par; the conure's hint tapes the next wrong wire nearest the plug (caps at 2 stars); the dog and conure cheer; "Ding Dong Merrily" bells; public | https://cb4ad0ec.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
@@ -81,6 +86,8 @@ replaced in the same app by the word search. The old source is in `_retired/squa
   link) using `begin_update_deployment` and `finalize_update_deployment`. The
   starter's `CLAUDE.md` and skill still say updates aren't supported. Confirm
   with Jon before updating a live app.
+- Make an app public with `set_project_visibility` (`visibility: "public"`,
+  `confirmProjectName` = the app's exact name). It worked on day 14.
 
 ## Testing tip
 

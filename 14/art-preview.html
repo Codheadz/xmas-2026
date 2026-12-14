@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light the Tree: art preview</title>
+<link rel="stylesheet" href="/src/board.css">
+<style>
+  body { margin: 0; padding: 12px; font-family: system-ui, sans-serif; color: #fff; text-align: center;
+         background: linear-gradient(#0d1533, #2a1d4f) fixed; }
+  h1 { font-size: 20px; margin: 4px 0 4px; }
+  p { margin: 2px 0 10px; color: #cbd; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .card { width: 360px; max-width: 100%; background: #ffffff10; border-radius: 16px; padding: 10px; }
+  .card h2 { font-size: 15px; margin: 0 0 6px; }
+  .mascots { display: flex; justify-content: space-between; align-items: end; }
+  .mascots div { width: 90px; } .mascots svg { width: 100%; height: auto; display: block; }
+  .mascots .flip { transform: scaleX(-1); }
+</style>
+</head>
+<body>
+<h1>Light the Tree: art preview</h1>
+<p>Tap wire tiles to turn them. Power runs up from the plug in the pot.</p>
+<div class="row">
+  <div class="card"><h2>While playing (some lights on)</h2><div id="a"></div></div>
+  <div class="card"><h2>Solved: everything twinkles</h2><div id="b" class="won"></div></div>
+</div>
+<div class="row" style="margin-top:14px"><div class="card mascots"><div id="dog"></div><div class="flip" id="bird"></div></div></div>
+<script type="module">
+import { LEVELS, makePuzzle, powered } from './src/puzzle.js';
+import { boardSvg, paint } from './src/board.js';
+import { retriever, conure } from './src/art.js';
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const p = makePuzzle(LEVELS[3], rnd);
+// half solved: put the lower half back
+for (const c of p.cells) if (c.y >= 3 && !c.fixed) { c.arms = c.sol; c.spin = 0; }
+const a = document.getElementById('a'); a.innerHTML = boardSvg(p); paint(a.firstElementChild, p, powered(p));
+const q = makePuzzle(LEVELS[3], rnd);
+for (const c of q.cells) { c.arms = c.sol; c.spin = 0; }
+const b = document.getElementById('b'); b.innerHTML = boardSvg(q); paint(b.firstElementChild, q, powered(q));
+document.getElementById('dog').innerHTML = retriever;
+document.getElementById('bird').innerHTML = conure;
+</script>
+</body>
+</html>

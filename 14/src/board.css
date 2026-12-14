@@ -1,0 +1,42 @@
+/* Light the Tree: the board */
+.board { display: block; width: 100%; height: 100%; overflow: visible; }
+.cell { cursor: pointer; }
+.cell.fixed, .cell.plug, .cell.star { cursor: default; }
+.needles { fill: url(#needles); stroke: #14492a; stroke-width: 3; }
+.cell:not(.fixed):not(.plug):not(.star):active .needles { fill: #3a9c57; }
+.spin { transform-box: fill-box; transform-origin: center; transition: transform 0.16s ease-out; }
+
+.cable { stroke: #1b2a20; stroke-width: 19; stroke-linecap: round; }
+.core { stroke: #5b6b5e; stroke-width: 8; stroke-linecap: round; transition: stroke 0.25s; }
+.joint { fill: #5b6b5e; stroke: #1b2a20; stroke-width: 4; transition: fill 0.25s; }
+.knot { fill: #5b6b5e; stroke: #1b2a20; stroke-width: 5; transition: fill 0.25s; }
+.on .core { stroke: #ffd447; }
+.on .joint, .on .knot { fill: #ffd447; }
+
+.socket { fill: #2a3a2e; stroke: #111; stroke-width: 3; }
+.glass { stroke: #0006; stroke-width: 3; }
+.shine { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.25; transition: opacity 0.25s; }
+.dim { fill: #0b140e; opacity: 0.6; transition: opacity 0.25s; }
+.halo { opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.on .dim { opacity: 0; }
+.on .shine { opacity: 0.8; }
+.on .halo { opacity: 1; }
+
+.starshape { fill: #6f6a52; stroke: #2b2816; stroke-width: 4; stroke-linejoin: round; transition: fill 0.3s; }
+.on .starshape { fill: #ffd447; stroke: #b37a00; }
+.star.on .starshape { transform-origin: 50px 46px; transform-box: view-box; }
+
+.pot { fill: #b3202c; stroke: #6d0f17; stroke-width: 3; }
+.plugbody { fill: #ececec; stroke: #555; stroke-width: 3; }
+.prong { fill: #c9a640; }
+.led { fill: #ff4d4d; }
+.plug .core { stroke: #ffd447; }
+
+.tape { fill: #f3e6bd; opacity: 0.85; stroke: #c8b88a; stroke-width: 2; stroke-dasharray: 4 4; }
+
+/* everything lit: the lights twinkle */
+.won .bulb.on .halo { animation: twinkle 1.1s ease-in-out infinite alternate; }
+.won .bulb:nth-of-type(3n) .halo { animation-delay: -0.4s; }
+.won .bulb:nth-of-type(3n + 1) .halo { animation-delay: -0.8s; animation-duration: 0.9s; }
+.won .star .halo { animation: twinkle 0.7s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
