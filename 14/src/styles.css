@@ -96,3 +96,5 @@ p { margin: 4px 0; line-height: 1.45; }
 @keyframes flap { from { transform: rotate(22deg); } to { transform: rotate(-28deg); } }
 .cheer svg { animation: cheer 1s ease-in-out; }
 @keyframes cheer { 50% { transform: translateY(-18%) rotate(10deg) scale(1.18); } }
+#resume { color: #ffe9a8; font-weight: 700; }
+#resume .tool { margin-top: 8px; font-size: 14px; padding: 8px 16px; }

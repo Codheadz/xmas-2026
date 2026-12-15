@@ -31,6 +31,7 @@ app.innerHTML = `
     <p>Tap the wires to turn them, and join them all<br>up to the plug so every light comes on.</p>
     <p>Taped wires are already right. Stuck?<br>Tap the conure for a hint.</p>
     <p class="best"></p>
+    <p id="resume" hidden><span id="resumetext"></span><br><button id="startover" class="tool">Start over</button></p>
   </section>
   <section id="end" class="overlay" hidden>
     <h1 id="rating"></h1>
@@ -54,6 +55,26 @@ $('flakes').innerHTML = Array.from({ length: 28 }, () => {
 // Storage can throw in private windows; the game must still work.
 let best = 0;
 try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch {}
+// Progress through the ten trees, so a reload carries on where it left off.
+const SAVE_KEY = 'light-the-tree-progress';
+let saved = null;
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (s && Number.isInteger(s.level) && s.level > 0 && s.level < LEVELS.length) saved = s;
+} catch {}
+function saveProgress() {
+  if (level + 1 >= LEVELS.length) return;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: level + 1, total, hintsUsed })); } catch {}
+}
+function clearProgress() {
+  saved = null;
+  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  showResume();
+}
+function showResume() {
+  $('resume').hidden = !saved;
+  if (saved) $('resumetext').textContent = `Carrying on from tree ${saved.level + 1} (${saved.total} ⭐ so far)`;
+}
 const showBest = () => document.querySelectorAll('.best').forEach((el) => {
   el.textContent = best ? `Your best: ${best} ⭐` : '';
 });
@@ -99,6 +120,7 @@ let taps = 0;
 let hinted = false;
 let won = false;
 let litBulbs = 0;
+let shownLit = 0;
 
 const bulbsLit = () => puzzle.cells.filter((c) => (c.kind === 'bulb' || c.kind === 'star') && on.has(c)).length;
 const bulbCount = () => puzzle.cells.filter((c) => c.kind === 'bulb' || c.kind === 'star').length;
@@ -128,6 +150,7 @@ function startLevel() {
   for (const id of ['dog', 'bird']) $(id).classList.remove('cheer');
   drawBoard();
   litBulbs = bulbsLit();
+  shownLit = litBulbs;
   setMsg(level === 0 ? 'Tap a wire to turn it. Join them all up to the plug!'
     : ['Every light needs power.', 'Start from the plug and work up.', 'Bulbs only go one way. Wires do the rest.'][level % 3]);
   updateBar();
@@ -187,8 +210,14 @@ function refresh() {
   else if (lit < litBulbs) sounds.off();
   litBulbs = lit;
   updateBar();
-  if (on.size === puzzle.cells.length) win();
-  else if (lit > 0 && taps % 6 === 0) setMsg(`${lit} of ${bulbCount()} lights on.`);
+  // Every bulb and the star lit is a win, even if a spare wire or two is
+  // left dangling (there can be more than one way to light the whole tree).
+  if (lit === bulbCount()) {
+    on = new Set(puzzle.cells);
+    paint(svg, puzzle, on);
+    win();
+  } else if (lit !== shownLit && lit > 0) setMsg(`${lit} of ${bulbCount()} lights on.`);
+  shownLit = lit;
 }
 
 function win() {
@@ -196,6 +225,7 @@ function win() {
   const stars = starsNow();
   total += stars;
   $('total').textContent = total;
+  saveProgress();
   wrap.classList.add('won');
   $('taps').hidden = true;
   setMsg(`${['', 'Lit up!', 'Lovely and bright!', 'Dazzling!'][stars]} ${'⭐'.repeat(stars)}`, 'win');
@@ -249,6 +279,7 @@ function finish() {
     best = total;
     try { localStorage.setItem(BEST_KEY, String(best)); } catch {}
   }
+  clearProgress();
   $('rating').textContent = rating;
   $('final').textContent = total;
   $('played').textContent = `${LEVELS.length} trees lit, ${hintsUsed ? `hints on ${hintsUsed}` : 'no hints'}`;
@@ -257,10 +288,11 @@ function finish() {
 }
 
 function start() {
-  level = 0;
-  total = 0;
-  hintsUsed = 0;
-  $('total').textContent = 0;
+  level = saved ? saved.level : 0;
+  total = saved ? Number(saved.total) || 0 : 0;
+  hintsUsed = saved ? Number(saved.hintsUsed) || 0 : 0;
+  saved = null;
+  $('total').textContent = total;
   $('intro').hidden = true;
   $('end').hidden = true;
   startLevel();
@@ -284,7 +316,8 @@ $('door').addEventListener('click', () => {
   $('door').classList.add('open');
   setTimeout(start, 1100);
 });
-$('restart').addEventListener('click', start);
+$('restart').addEventListener('click', () => { clearProgress(); start(); });
+$('startover').addEventListener('click', clearProgress);
 $('next').addEventListener('click', () => {
   level += 1;
   if (level < LEVELS.length) startLevel();
@@ -307,3 +340,4 @@ window.__game = {
 // a first tree behind the title screen, so the layout is ready
 startLevel();
 showBest();
+showResume();
