@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16224a" />
+    <title>Untangle the Lights</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps stars and the string in progress, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div class="stat"><small>String</small><span id="level">1/8</span></div>
+        <div class="stat" id="lit-stat"><small>💡</small><span id="lit">0/6</span></div>
+        <div class="stat"><small>Moves</small><span id="moves">0</span></div>
+      </div>
+      <button id="b-menu" class="round menu" aria-label="All strings">☰</button>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="tools" hidden>
+        <button id="b-undo" class="tool" aria-label="Undo"><b>↶</b><small>Undo</small></button>
+        <button id="b-hint" class="tool hint" aria-label="Hint"><b>?</b><small>Hint</small></button>
+        <button id="b-reset" class="tool" aria-label="Start again"><b>⟲</b><small>Restart</small></button>
+      </div>
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="bark" class="bubble dog" aria-live="polite"></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Untangle the Lights</h1>
+          <p>Oh no! The Christmas lights are in a terrible tangle.</p>
+          <p class="how"><b>Drag</b> the bulbs round the lawn until <b>no wires cross</b>. A bulb lights up when none of its wires are crossed.</p>
+          <p class="how">Light every bulb on the string to win. Fewer moves earn more stars. Stuck? The conure can move a bulb for you.</p>
+          <div id="levels" class="levels"></div>
+          <button id="start" class="big">Let's untangle!</button>
+        </div>
+      </section>
+
+      <section id="done" class="overlay low" hidden>
+        <div class="card">
+          <h2 id="done-title">Lights on!</h2>
+          <div id="stars" class="stars"></div>
+          <p id="d-line" class="result"></p>
+          <p id="d-note" class="how"></p>
+          <button id="next" class="big">Next string</button>
+          <div class="row">
+            <button id="again" class="small">Play again</button>
+            <button id="all" class="small">All strings</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

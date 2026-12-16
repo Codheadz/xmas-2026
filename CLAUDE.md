@@ -31,8 +31,9 @@ low-poly and limit the pixel ratio so they run smoothly on phones.
 - Watch draw calls (`renderer.info.render.calls`). Day 7 started at 765 and
   dropped to about 310 once the scenery trees became an `InstancedMesh`.
 
-Day 14 went back to 2D SVG (Jon's choice on 14 December). For new days,
-ask Jon which style to use.
+Day 14 went back to 2D SVG (Jon's choice on 14 December); day 16 was 3D
+again (the mascots stand in the strip below a steep top-down board, leaning
+back towards the camera). For new days, ask Jon which style to use.
 
 ## Mascots
 
@@ -70,6 +71,7 @@ and fill in the live link once it's deployed.
 | 13 | Snowman Roll | Steer a growing rolling ball (drag joystick) (3D) | Roll a snowball round a snowy garden; it scoops up the snow it rolls over (leaving a grassy trail) and grows; get the bottom, middle and head each into its size band (size bar, ghost ball at the ring) and roll it into the yellow ring to stack them; hard bumps knock snow off; candy canes and presents stick to the ball for points; three gardens (open lawn with a path, hedges with a narrow gate, village green with a slippery pond and deep drifts) against the clock; the conure drops on the top hat, the dog chases the ball; plucked "Joy to the World"; public | https://e0561f86.sandbox.jonhearn.com/ |
 | 14 | Light the Tree | Rotate-the-tiles circuit puzzle (tap to turn; connect everything to the source) (back to 2D SVG) | Tap wire tiles on a tiered Christmas tree to turn them and join every tile to the plug in the pot; loose ends are fairy bulbs that light up (rising chime) and the star tops it; 10 trees (10 to 62 tiles) generated fresh each game as a random spanning tree (`14/dev/check.mjs`); a few taped tiles start right; stars for taps against par; the conure's hint tapes the next wrong wire nearest the plug (caps at 2 stars); the dog and conure cheer; lighting every bulb wins even with a spare wire left over; progress saved so a reload carries on; "Ding Dong Merrily" bells; public | https://cb4ad0ec.sandbox.jonhearn.com/ |
 | 15 | Cookie Merge | Swipe-to-merge sliding tiles (2048-style) (2D SVG) | Swipe a 4×4 baking tray; two matching treats bake into the next of 11 (Sugar Star, Candy Cane, Peppermint, Mince Pie, Gingerbread Man, Tree Cookie, Cupcake, Yule Log, Christmas Pudding, Gingerbread House, Grand Christmas Cake); a recipe strip shows treats found and the next one as a silhouette; the conure announces new treats, the dog cheers big bakes; 3 undos per tray (also offered when the tray fills up); keep baking after the cake; tray and best score saved; rules checked by `15/dev/check.mjs`; music-box "The First Noel"; public | https://60ea07bb.sandbox.jonhearn.com/ |
+| 16 | Untangle the Lights | Drag-the-points untangle puzzle (planar graph; move bulbs until no wires cross) (3D) | A string of Christmas lights lies tangled on a snowy lawn at night; drag bulbs until no wires cross (crossed wires pulse red, a bulb sitting on a wire counts too); a bulb lights up once its wires are clear, all lit wins; 8 strings (6 to 15 bulbs; 21 was too hard) generated fresh from random straight lines so each has a solution, scrambled round a ring (`16/dev/check.mjs`); stars for moves against the bulb count; undo/restart; the conure's hint flies over and carries a bulb to a better spot (caps at 2 stars; repeated hints always finish); the dog watches the moving bulb and cheers; string in progress saved; music-box "Hark! The Herald Angels Sing"; public | https://352dc255.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
