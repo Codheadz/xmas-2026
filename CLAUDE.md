@@ -33,11 +33,19 @@ low-poly and limit the pixel ratio so they run smoothly on phones.
 
 Day 14 went back to 2D SVG (Jon's choice on 14 December); day 16 was 3D
 again (the mascots stand in the strip below a steep top-down board, leaning
-back towards the camera). For new days, ask Jon which style to use.
+back towards the camera). Day 17 was a 3D story with detailed sets. For new
+days, ask Jon which style to use.
+
+Day 17 also added reusable 3D pieces: `17/src/cast3d.js` (weasel burglars,
+owl constable, `toonTex` for textured toon materials) and `17/src/sets.js`
+(the house with a see-through window and opening door, a furnished living
+room with evening/midnight/morning lighting, a van, snowfall).
 
 ## Mascots
 
 Approved on 1 December. Reuse them rather than redrawing.
+
+- Names (Jon, 16 December): the dog is **Remi**, the conure is **Gus**.
 
 - Artwork (SVG, drawn in code): `02/src/art.js`. It has the corrected dog
   tongue; `01` still has the old one. The tongue animation's
@@ -72,6 +80,7 @@ and fill in the live link once it's deployed.
 | 14 | Light the Tree | Rotate-the-tiles circuit puzzle (tap to turn; connect everything to the source) (back to 2D SVG) | Tap wire tiles on a tiered Christmas tree to turn them and join every tile to the plug in the pot; loose ends are fairy bulbs that light up (rising chime) and the star tops it; 10 trees (10 to 62 tiles) generated fresh each game as a random spanning tree (`14/dev/check.mjs`); a few taped tiles start right; stars for taps against par; the conure's hint tapes the next wrong wire nearest the plug (caps at 2 stars); the dog and conure cheer; lighting every bulb wins even with a spare wire left over; progress saved so a reload carries on; "Ding Dong Merrily" bells; public | https://cb4ad0ec.sandbox.jonhearn.com/ |
 | 15 | Cookie Merge | Swipe-to-merge sliding tiles (2048-style) (2D SVG) | Swipe a 4×4 baking tray; two matching treats bake into the next of 11 (Sugar Star, Candy Cane, Peppermint, Mince Pie, Gingerbread Man, Tree Cookie, Cupcake, Yule Log, Christmas Pudding, Gingerbread House, Grand Christmas Cake); a recipe strip shows treats found and the next one as a silhouette; the conure announces new treats, the dog cheers big bakes; 3 undos per tray (also offered when the tray fills up); keep baking after the cake; tray and best score saved; rules checked by `15/dev/check.mjs`; music-box "The First Noel"; public | https://60ea07bb.sandbox.jonhearn.com/ |
 | 16 | Untangle the Lights | Drag-the-points untangle puzzle (planar graph; move bulbs until no wires cross) (3D) | A string of Christmas lights lies tangled on a snowy lawn at night; drag bulbs until no wires cross (crossed wires pulse red, a bulb sitting on a wire counts too); a bulb lights up once its wires are clear, all lit wins; 8 strings (6 to 15 bulbs; 21 was too hard) generated fresh from random straight lines so each has a solution, scrambled round a ring (`16/dev/check.mjs`); stars for moves against the bulb count; undo/restart; the conure's hint flies over and carries a bulb to a better spot (caps at 2 stars; repeated hints always finish); the dog watches the moving bulb and cheers; string in progress saved; music-box "Hark! The Herald Angels Sing"; public | https://352dc255.sandbox.jonhearn.com/ |
+| 17 | Paws Off the Presents! | Interactive animated story (3D; one tap, swipe, drag or wipe per beat) | An original home-alone Christmas Eve story in six chapters: the family rushes to the airport (swipe the van away) and leaves Remi and Gus behind; two weasel burglars, Rummage and Snatch, plot at the fence (tap Gus to eavesdrop); Gus's crayon map (drag four traps onto it); at midnight the reader springs an icy step, tennis balls, tinsel and a snowball; Remi barks the street awake, wipe the frosty window to see Constable Owl make the arrest; on Christmas morning the stolen sack is found and the heroes get gold medals; synthesised Jingle Bells, Deck the Halls and an original tiptoe theme; public | https://5c87d49f.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
