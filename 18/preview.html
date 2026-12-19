@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Toy Factory Dash Preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1220; font-family: system-ui, sans-serif; }
+      canvas { display: block; touch-action: none; }
+      .panel { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column; gap: 7px; align-items: center; background: linear-gradient(#0000, #140c18dd 35%); }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+      .row b { font-size: 13px; color: #f3e7c9; margin-right: 2px; }
+      button { font: 600 13px system-ui; border: 0; border-radius: 999px; padding: 8px 12px; color: #fff;
+        background: #c8202f; box-shadow: 0 2px 0 #7d101b; }
+      button.green { background: #2f7d4a; box-shadow: 0 2px 0 #1a4a2a; }
+      button.view { background: #e3a72f; color: #2a1a0a; box-shadow: 0 2px 0 #8a6010; }
+      button[aria-pressed="true"] { outline: 3px solid #fff; }
+      .hint { position: fixed; top: 10px; left: 0; right: 0; text-align: center; color: #e6d6f0; font-size: 13px; text-shadow: 0 1px 2px #000; }
+      .hint b { display: block; font-size: 18px; color: #ffe9a8; }
+      .row[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="hint"><b id="title">The cast</b>Drag to spin · pinch to zoom</div>
+    <div class="panel">
+      <div class="row" id="cast-row"><b>Elves</b>
+        <button class="green" data-e="walk" data-toggle aria-pressed="false">Walk</button>
+        <button class="green" data-e="push" data-toggle aria-pressed="false">Push</button>
+        <button class="green" data-e="wave">Wave</button>
+        <button class="green" data-e="cheer">Cheer</button>
+        <b>Pets</b><button data-p="hop">Hop</button><button data-p="paint">Paint Remi</button><button data-p="flap">Flap</button></div>
+      <div class="row">
+        <button class="view" data-view="cast" aria-pressed="true">Cast</button>
+        <button class="view" data-view="toys" aria-pressed="false">Toys &amp; machines</button>
+        <button class="view" data-view="floor" aria-pressed="false">Factory floor</button></div>
+    </div>
+    <script type="module" src="/src/preview.js"></script>
+  </body>
+</html>

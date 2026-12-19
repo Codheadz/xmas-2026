@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1c2e" />
+    <title>Toy Factory Dash</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      Loaded from this POC's own origin at runtime, never bundled. During
+      `npm run dev`, vite.config.js serves dev/mock-sdk.js at this path.
+      The game only keeps a best score, in localStorage.
+    -->
+    <script src="/_sandbox/v1/sdk.js"></script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud" hidden>
+        <div id="hearts" aria-label="Lives"></div>
+        <div class="stat" id="bows-stat"><span class="icon">🎀</span><span id="bows">0</span></div>
+        <div class="stat score"><span id="score">0</span></div>
+      </div>
+      <button id="mute" class="round" aria-label="Sound off">🔊</button>
+      <div id="bubble" aria-live="polite"></div>
+
+      <section id="title" class="overlay">
+        <div class="card">
+          <h1>Toy Factory Dash</h1>
+          <p>It's Christmas Eve and Remi has sneaked into Santa's toy factory! Hop as far as you can across the busy factory floor.</p>
+          <p class="how"><b>Tap</b> to hop forward. <b>Swipe</b> left, right or back to hop that way<span class="keys"> (or use the arrow keys)</span>.</p>
+          <p class="how" id="how2">Dodge the toy cars, trains and elf trolleys. Ride the belts over the glitter vat. Time your hop past the presses and paint arms. Grab 🎀 bows, and golden bells give a heart back. Don't dawdle: the floor sweeper is coming!</p>
+          <p id="best-title" class="best"></p>
+          <button id="start" class="big">Let's hop!</button>
+        </div>
+      </section>
+
+      <section id="over" class="overlay" hidden>
+        <div class="card">
+          <h2 id="over-title">Shift over!</h2>
+          <div class="scores">
+            <div><span id="o-rows">0</span><small>rows</small></div>
+            <div><span id="o-bows">0</span><small>bows</small></div>
+            <div class="total"><span id="o-score">0</span><small>score</small></div>
+          </div>
+          <p id="o-best" class="best"></p>
+          <button id="again" class="big">Play again</button>
+        </div>
+      </section>
+
+      <section id="paused" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="resume" class="big">Keep hopping</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

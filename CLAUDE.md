@@ -41,6 +41,12 @@ owl constable, `toonTex` for textured toon materials) and `17/src/sets.js`
 (the house with a see-through window and opening door, a furnished living
 room with evening/midnight/morning lighting, a van, snowfall).
 
+Day 18 added `18/src/factory.js`: four elf looks (`createElf`, with walk, push,
+wave, cheer and sleep), toy traffic, a floor sweeper, and `bakeTree(root)`, which
+merges the meshes inside each animation pivot into one mesh per material, so a
+character costs a handful of draw calls and still animates. The art preview is
+`18/preview.html`.
+
 ## Mascots
 
 Approved on 1 December. Reuse them rather than redrawing.
@@ -81,6 +87,7 @@ and fill in the live link once it's deployed.
 | 15 | Cookie Merge | Swipe-to-merge sliding tiles (2048-style) (2D SVG) | Swipe a 4×4 baking tray; two matching treats bake into the next of 11 (Sugar Star, Candy Cane, Peppermint, Mince Pie, Gingerbread Man, Tree Cookie, Cupcake, Yule Log, Christmas Pudding, Gingerbread House, Grand Christmas Cake); a recipe strip shows treats found and the next one as a silhouette; the conure announces new treats, the dog cheers big bakes; 3 undos per tray (also offered when the tray fills up); keep baking after the cake; tray and best score saved; rules checked by `15/dev/check.mjs`; music-box "The First Noel"; public | https://60ea07bb.sandbox.jonhearn.com/ |
 | 16 | Untangle the Lights | Drag-the-points untangle puzzle (planar graph; move bulbs until no wires cross) (3D) | A string of Christmas lights lies tangled on a snowy lawn at night; drag bulbs until no wires cross (crossed wires pulse red, a bulb sitting on a wire counts too); a bulb lights up once its wires are clear, all lit wins; 8 strings (6 to 15 bulbs; 21 was too hard) generated fresh from random straight lines so each has a solution, scrambled round a ring (`16/dev/check.mjs`); stars for moves against the bulb count; undo/restart; the conure's hint flies over and carries a bulb to a better spot (caps at 2 stars; repeated hints always finish); the dog watches the moving bulb and cheers; string in progress saved; music-box "Hark! The Herald Angels Sing"; public | https://352dc255.sandbox.jonhearn.com/ |
 | 17 | Paws Off the Presents! | Interactive animated story (3D; one tap, swipe, drag or wipe per beat) | An original home-alone Christmas Eve story in six chapters: the family rushes to the airport (swipe the van away) and leaves Remi and Gus behind; two weasel burglars, Rummage and Snatch, plot at the fence (tap Gus to eavesdrop); Gus's crayon map (drag four traps onto it); at midnight the reader springs an icy step, tennis balls, tinsel and a snowball; Remi barks the street awake, wipe the frosty window to see Constable Owl make the arrest; on Christmas morning the stolen sack is found and the heroes get gold medals; synthesised Jingle Bells, Deck the Halls and an original tiptoe theme; public | https://5c87d49f.sandbox.jonhearn.com/ |
+| 18 | Toy Factory Dash | Lane-crossing hopper (tap to hop forward, swipe left/right/back) (3D) | Remi hops through Santa's toy factory on Christmas Eve, as far as he can (endless; score = rows + 5 per bow, best kept); lanes are made as he goes: wind-up cars and elves pushing trolleys, clockwork trains (the signal flashes first), conveyor-belt rafts and crates over a pink glitter vat (falling in or riding off the edge costs a heart), wrapping presses that shake then slam, and robot paint arms that spray him pink/green/blue; workbench lanes with toy blockers; bows for points, golden bells give a heart back; 3 hearts with a blink after a hit; the night-shift floor sweeper (sleepy elf driver) creeps up and nudges him forward if he dawdles; Gus flies ahead calling "Now!", "Train coming!", "Behind you!" and every 25 rows; new elves in `18/src/factory.js` (with `bakeTree()` to merge meshes per pivot); `?demo` autoplays; about 370 to 500 draw calls; "Up on the Housetop"; public | https://654f495b.sandbox.jonhearn.com/ |
 
 Day 5 was first Squawk the Word (Wordle-style guessing). Jon found it not fun, so it was
 replaced in the same app by the word search. The old source is in `_retired/squawk-the-word/`.
